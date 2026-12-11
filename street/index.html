@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Badge Sports | Street games</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.gold a{border-top-color:#d4a017}
+.gnum{display:block;font-family:LG,Impact,sans-serif;font-size:17px;color:#d4a017;text-transform:uppercase;letter-spacing:.5px}
+.gnum::before{content:"★ "}
+.kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.playing{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.playing main{flex:1;min-height:0;width:100%;padding:10px 14px 8px}body.playing footer{display:none}
+.play{height:100%;display:flex;flex-direction:column;touch-action:pan-y;overflow:hidden}
+.stage{min-height:0;overflow:hidden}
+.pk{background:none;border:0;padding:4px 8px;border-radius:12px;width:100%}
+.pk .hero{display:block}
+.pk.on{background:var(--red)}
+.pk.off{opacity:.3}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ph .kicker{flex:1}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sets button{flex:none;background:#1d1d22;border:2px solid #333;border-radius:8px;padding:8px 12px;font-family:LG,Impact,sans-serif;font-size:19px;text-transform:uppercase}
+.sets button.on{background:var(--red);border-color:#fff}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:6px 0}
+.hero{font-family:LG,Impact,sans-serif;font-size:clamp(44px,13vw,96px);line-height:1;text-transform:uppercase}
+.or{font-family:LG,Impact,sans-serif;color:var(--red2);font-size:30px}
+.sub{color:var(--mute);font-size:16px}
+.ans{font-family:LG,Impact,sans-serif;font-size:34px;color:#ffd9d9;text-transform:uppercase}
+.choices{display:grid;gap:10px;width:100%}
+.choices.two{grid-template-columns:1fr 1fr}
+.choices button{min-height:64px;border:0;border-radius:12px;background:#2a2a30;font-family:LG,Impact,sans-serif;font-size:26px;text-transform:uppercase;padding:6px}
+.choices button.a{background:#6cabdd;color:#000}.choices button.b{background:#034694}
+.choices button.red{background:var(--red)}
+.choices button.ok{background:#1f7a3a}
+.choices button:disabled{opacity:.28}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+.nums button{min-height:58px;border:0;border-radius:10px;background:#2a2a30;font-family:LG,Impact,sans-serif;font-size:30px}
+.nums button.used{background:#111;border:1px solid #333;font-size:12px;font-family:system-ui;color:#888;line-height:1.1}
+.trio{width:100%;display:grid;gap:8px}
+.trio .row{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;background:#16161a;border-radius:10px;padding:8px}
+.trio .row b{font-family:LG,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;text-align:left}
+.trio .row button{min-height:48px;min-width:64px;border:0;border-radius:8px;background:#2a2a30;font-size:14px;font-weight:700}
+.trio .row button.on{background:var(--red)}
+.trio .row button:disabled{opacity:.25}
+.score{font-family:LG,Impact,sans-serif;font-size:24px}
+.foot{display:flex;gap:8px;justify-content:space-between;padding-top:8px}
+.list{list-style:none;padding:0;margin:0;width:100%;text-align:left}
+.list li{padding:8px 10px;border-bottom:1px solid var(--line);font-size:18px}
+.list li i{font-style:normal;color:var(--red2);font-family:LG,Impact,sans-serif;font-size:22px;margin-right:8px}
+.clock60{font-family:LG,Impact,sans-serif;font-size:64px;color:var(--red2)}
+.deckimg{max-width:100%;max-height:calc(100dvh - 330px);border-radius:10px}
+.deckimg.short{max-height:calc(100dvh - 400px)}
+</style>
+</head><body>
+<header>
+ <div class="top">
+  <img src="../assets/crest.png" alt="The Badge Sports">
+  <h1>Street games<small>This week: City v Chelsea, Sat 12 Dec</small></h1>
+ </div>
+ <nav class="tabs"><a href="#games" id="tb-games">Games</a><a href="#questions" id="tb-questions">Questions</a><a href="#tips" id="tb-tips">Tips</a></nav>
+</header>
+<main id="main"></main>
+<footer>The Badge Sports</footer>
+<script>
+{
+const C="cards/";
+const pad=n=>String(n).padStart(2,"0");
+const rng=n=>Array.from({length:n},(_,i)=>i+1);
+/* ---------- game data (team cards first, checked 11 Dec 2026) ---------- */
+const G=[
+{id:"xi",gold:1,n:"Combined XI: Prime City v Prime Chelsea",k:"Combined XI",type:"pick",teams:["City","Chelsea"],how:"Each club at its best. One name per position: the fan picks, you tap it. At the end, the XI and the count.",
+ sets:{"Prime XI":[["GK","Ederson","Čech"],["RB","Walker","Ivanović"],["CB","Kompany","Terry"],["CB","Dias","Carvalho"],["LB","Cancelo","Ashley Cole"],["DM","Rodri","Makélélé"],["CM","De Bruyne","Lampard"],["CM","Yaya Touré","Essien"],["AM","David Silva","Hazard"],["W","Sterling","Robben"],["ST","Agüero","Drogba"]],
+ "Bonus":[["ST","Haaland","Drogba"],["AM","Foden","Palmer"],["GK","Ederson","Courtois"]]}},
+{id:"sbs",gold:1,n:"Start, Bench, Sell",type:"sbs",how:"Three players: the fan must start one, bench one, sell one. Tap each choice; a choice can only be used once.",
+ sets:{"Card 1":[["Drogba","Torres","Diego Costa"],["Lampard","Kanté","Makélélé"],["Terry","Carvalho","David Luiz"],["Hazard","Robben","Willian"],["Saka","Palmer","Salah"],["Messi","Ronaldo","Neymar"]],
+ "Card 2":[["Čech","Courtois","Mendy"],["Ashley Cole","Marcos Alonso","Chilwell"],["Essien","Ballack","Mikel"],["Zola","Mata","Oscar"],["Henry","Bergkamp","Vieira"],["Gerrard","Lampard","Scholes"]],
+ "Card 3":[["Rooney","Van Nistelrooy","Cantona"],["Ronaldinho","Kaká","Zidane"],["Van Dijk","Rúben Dias","Saliba"],["Rice","Caicedo","Rodri"],["Vinícius Jr","Mbappé","Yamal"],["Kane","Haaland","Lewandowski"]]}},
+{id:"wyr",gold:1,n:"Would You Rather",type:"pick",how:"Read the pair, the fan picks one, you tap it. No explaining until the end.",
+ sets:{"Team card":[["","Drogba","Henry"],["","Terry","Van Dijk"],["","Lampard","Gerrard"],["","Hazard","Salah"],["","Messi","Ronaldo"],["","Palmer","Saka"],["","Kanté","Makélélé"],["","Haaland","Mbappé"],["","Čech","Schmeichel"],["","Zola","Bergkamp"]],
+ "City v Chelsea":[["","Agüero","Drogba"],["","Kompany","Terry"],["","De Bruyne","Lampard"],["","Rodri","Makélélé"],["","David Silva","Hazard"],["","Ederson","Čech"],["","Foden","Palmer"],["","Fernandinho","Kanté"],["","Walker","Ashley Cole"],["","Yaya Touré","Zola"]],
+ "Premier League":[["","Henry","Rooney"],["","Gerrard","Scholes"],["","Vieira","Keane"],["","Saka","Salah"],["","Van Dijk","Ferdinand"],["","Bergkamp","Cantona"],["","Rice","Bruno Fernandes"],["","Kane","Shearer"],["","Fàbregas","Ødegaard"],["","Son","Sterling"]],
+ "Europe":[["","Yamal","Mbappé"],["","Kane","Lewandowski"],["","Modrić","Xavi"],["","Bellingham","Pedri"],["","Ramos","Puyol"],["","Vinícius","Neymar"],["","Benzema","Suárez"],["","Zidane","Iniesta"],["","Casillas","Buffon"],["","Ronaldinho","Kaká"]]}},
+{id:"badges",n:"Guess the Badge",type:"deck",how:"Blurred badge first: 5 seconds, then swipe for the clear one with the name. Badges 1 to 4 medium, 5 to 8 very hard.",
+ sets:{"Set 1":rng(16).map(i=>"badges-a/"+pad(i)),"Set 2 (new)":rng(8).flatMap(i=>["badges-c/"+pad(i)+"q","badges-c/"+pad(i)+"a"])}},
+{id:"catch",n:"Catchphrase Players",type:"deck",how:"Each picture is a footballer's name. Nudge after 5 seconds ('Premier League', 'England'). Tap Answer to see it.",
+ sets:{"Card":rng(8).map(i=>"disguise/"+pad(i))},
+ answers:["Declan Rice (deck + rice)","John Stones (john + stones)","Mason Mount (mason + mountain)","Kyle Walker (walking frame)","Jordan Pickford (pick + Ford)","Cole Palmer (coal + palm)","Harry Kane (hairy cane)","Jude Bellingham (bell + ham)"]},
+{id:"players",n:"Guess the Player (cartoons)",type:"deck",how:"Cartoon first, then swipe for the real photo and name. City and Liverpool legends.",
+ sets:{"Card":rng(12).flatMap(i=>["players/"+pad(i)+"q","players/"+pad(i)+"a"])}},
+{id:"blind",n:"Blind Ranking",type:"rank",how:"A name appears at the top. The fan says a number, you tap it. Taken numbers are locked, so nobody can use one twice.",
+ sets:{"Modern greats":["Thierry Henry","Eden Hazard","Kylian Mbappé","Frank Lampard","Zinedine Zidane","Didier Drogba","Harry Kane","Mohamed Salah","Erling Haaland","Wayne Rooney"],
+ "Super elites":["Roberto Baggio","Pelé","Ronaldinho","Paolo Maldini","Ronaldo Nazário (R9)","Johan Cruyff","Franz Beckenbauer","Cristiano Ronaldo","Diego Maradona","Lionel Messi"]}},
+{id:"silent",n:"Stay Silent",type:"silent",how:"Say: stay silent until you hear a club bigger than ours, then say TEAM! Leave 2 to 3 seconds after each, 3 on the big ones. Swipe to the next club.",
+ sets:{"Bigger than Chelsea":["Brentford","Napoli","Tottenham","Ajax","Atlético Madrid","Juventus","Borussia Dortmund","Arsenal","AC Milan","Bayern Munich","Liverpool","Manchester United","Barcelona","Real Madrid"],
+ "Bigger than City":["Brentford","Aston Villa","Napoli","Tottenham","Ajax","Newcastle","Atlético Madrid","Juventus","Borussia Dortmund","Chelsea","Arsenal","AC Milan","Bayern Munich","Liverpool","Manchester United","Barcelona","Real Madrid"]}},
+{id:"tf",n:"True or False",type:"tf",how:"Read the line, the fan says true or false, tap it. The answer shows straight after.",
+ sets:{"Hard":[["Chelsea's first league title came in 1955.",1,"TRUE: 1954/55"],["Man City played in the third tier in 1998/99.",1,"TRUE"],["Frank Lampard is Chelsea's all-time top scorer.",1,"TRUE: 211 goals"],["Pep won the league in his first season at City.",0,"FALSE: third in 2016/17"],["Mourinho won the Champions League with Chelsea.",0,"FALSE: Porto and Inter"],["De Bruyne joined City from Wolfsburg.",1,"TRUE"],["City beat Chelsea in the 2026 FA Cup final.",1,"TRUE: 1-0, Semenyo"],["Arsenal won the 2026 Champions League final.",0,"FALSE: PSG won on penalties"]],
+ "Card 1":[["Chelsea have won the Champions League twice.",1,"TRUE: 2012 and 2021"],["Arsenal won every Premier League game in 2003/04.",0,"FALSE: unbeaten, but 12 draws"],["Thierry Henry started his career at Monaco.",1,"TRUE"],["Cristiano Ronaldo has played for Juventus.",1,"TRUE"],["Leicester were 5000/1 to win the league in 2015/16.",1,"TRUE"],["Didier Drogba scored in four FA Cup finals.",1,"TRUE: 2007, 2009, 2010, 2012"],["Man City have won the Champions League twice.",0,"FALSE: once, 2023"],["Steven Gerrard won the Premier League as a player.",0,"FALSE"]],
+ "Card 2":[["Wayne Rooney is Man United's all-time top scorer.",1,"TRUE: 253 goals"],["Frank Lampard never won the Champions League.",0,"FALSE: won it in 2012"],["Petr Čech wore a headguard after fracturing his skull.",1,"TRUE: 2006"],["Zinedine Zidane played in the Premier League.",0,"FALSE"],["Chelsea won the 2016/17 league under Antonio Conte.",1,"TRUE"],["Tottenham have won the Premier League.",0,"FALSE"],["Ronaldinho played for PSG.",1,"TRUE"],["Didier Drogba played for Galatasaray.",1,"TRUE"]],
+ "Card 3":[["Eden Hazard joined Chelsea from Lille.",1,"TRUE"],["Germany beat Brazil 7-1 at the 2014 World Cup.",1,"TRUE"],["Brazil have won the World Cup six times.",0,"FALSE: five"],["Mohamed Salah has played for Chelsea.",1,"TRUE"],["Lionel Messi has played in the Premier League.",0,"FALSE"],["Arsène Wenger managed a club in Japan.",1,"TRUE: Nagoya Grampus"],["Steven Gerrard played for Chelsea.",0,"FALSE"],["Kevin De Bruyne has played for Chelsea.",1,"TRUE"]]}},
+{id:"eightq",n:"8 Questions in 1 Minute",type:"quiz",how:"Start the clock, read each question, tap Right or Pass. The answer is under the question for you.",
+ sets:{"Easy":[["Who won the first ever Premier League title?","Manchester United (1992/93)"],["Who did Chelsea beat in the 2012 Champions League final?","Bayern Munich"],["Which country hosted the 2018 World Cup?","Russia"],["Which club did Frank Lampard join Chelsea from?","West Ham"],["Who managed Leicester to the 2015/16 title?","Claudio Ranieri"],["What colour card did Zidane get in the 2006 World Cup final?","Red"],["Which club are nicknamed the Toffees?","Everton"],["Who won the 2007 Ballon d'Or?","Kaká"]]}},
+{id:"alltime",n:"Guess the All-Time",type:"reveal",how:"'Who is the all-time...' One answer from the fan, then tap to show the number.",
+ sets:{"Card 3":[["Most Premier League red cards?","Vieira, Dunne and Duncan Ferguson, 8 each"],["Most men's European Championships?","Spain, 4"],["Most Premier League goals for one club?","Harry Kane, 213 for Tottenham"],["Most Premier League Golden Boots?","Thierry Henry and Mohamed Salah, 4 each"],["Most Premier League appearances for Chelsea?","John Terry, 492"],["Most men's international goals?","Cristiano Ronaldo, 146 (retired Nov 2026)"],["Most FA Cups?","Arsenal, 14"],["Fastest Premier League goal?","Shane Long, 7.69 seconds (2019)"]]}},
+{id:"whoami",n:"Who Am I",type:"whoami",how:"Clue 1 is worth 3 points, clue 2 is 2, clue 3 is 1. Tap Got it when they get it.",
+ sets:{"Card 1":[["Gianfranco Zola",["I scored the winner in a European final seconds after coming on.","I later managed Watford and West Ham.","I was Footballer of the Year in my first season in England."]],["Michael Essien",["I joined from Lyon in 2005 as the club record signing.","My nickname was The Bison.","I scored a long-range screamer to rescue a draw against Arsenal in December 2006."]],["Ashley Cole",["I won the FA Cup a record seven times.","I played for Roma and LA Galaxy.","I won 107 England caps, more than any other left-back."]],["Claude Makélélé",["I won the Champions League with Real Madrid in 2002.","I played for Celta Vigo.","I later managed Eupen in Belgium."]],["Arjen Robben",["I scored the winner in a Champions League final at Wembley.","I joined Chelsea from PSV in 2004.","I finished my career back at Groningen."]],["Hernán Crespo",["I scored twice in a Champions League final and still lost.","I joined Chelsea from Inter in 2003.","I later won Serie A with Inter."]]]}}
+];
+const Q=[["City were found guilty on 114 of 115 charges. Should they be relegated?","City deny it and have appealed; no punishment yet."],["Maresca left Chelsea and now manages City. Traitor?","He left Chelsea on 1 Jan 2026; City appointed him in the summer."],["Chelsea or City: which is the bigger club?",""],["Chelsea have had three permanent managers in 2026. Is that the owners' fault?","Maresca, Rosenior (sacked 22 Apr), now Xabi Alonso."],["Man United are in the relegation zone. Will they go down?","19th on 11 points as of 9 Dec."],["City beat Chelsea in the FA Cup final in May. Revenge on Saturday?","1-0, Semenyo, 16 May 2026."],["Palmer or Foden?",""],["City v Chelsea: who wins, and what's the score?",""]];
+/* ---------- helpers ---------- */
+const by=Object.fromEntries(G.map(o=>[o.id,o]));
+const main=document.getElementById("main");
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
+const tab=t=>["games","questions","tips"].forEach(k=>document.getElementById("tb-"+k).classList.toggle("on",k===t));
+let S=null,tm=null;
+/* ---------- lists ---------- */
+function games(){tab("games");const gold=G.filter(o=>o.gold),rest=G.filter(o=>!o.gold);
+ const tile=(o,i)=>'<a href="#'+o.id+'">'+(o.gold?'<small class="gnum">Golden game '+(i+1)+'</small>':'')+'<b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>';
+ main.innerHTML='<h2 class="sec">Golden games</h2><div class="tiles gold">'+gold.map(tile).join("")+'</div><h2 class="sec">More games</h2><div class="tiles">'+rest.map(o=>tile(o)).join("")+'</div>'}
+function questions(){tab("questions");main.innerHTML='<h2 class="sec">Questions for fans</h2><p class="note">Quick debates between games. Facts checked 11 Dec 2026.</p><ol class="pairs">'+Q.map((q,i)=>'<li><i>'+(i+1)+'</i><span>'+e(q[0])+(q[1]?'<small>'+ln(q[1])+'</small>':'')+'</span></li>').join("")+'</ol>'}
+function tips(){tab("tips");main.innerHTML='<h2 class="sec">Tips</h2><div class="box"><ul>'+["Never ask a fan's name or where they're from on camera: we can't use it.","Ask each game to several fans. We cut them together into one video, wrong answers first.","Swipe left for the next one, right to go back. The phone's back button takes you to the games list.","Show cards at full brightness. Turn on Do Not Disturb first.","Silent games: leave the silence, 2 to 3 seconds, longer on the big clubs.","Open on the game's name ('Guess the badge!') and go straight into the first one."].map(t=>'<li>'+ln(t)+'</li>').join("")+'</ul></div>'}
+/* ---------- game screen ---------- */
+function start(o,setName){clearInterval(tm);const names=Object.keys(o.sets);setName=setName||names[0];
+ S={o,set:setName,items:o.sets[setName],i:0,picks:[],score:0,step:0,used:{},slots:{},shown:false,t:60,running:false};draw()}
+function draw(){const {o}=S;tab("games");
+ const sets=Object.keys(o.sets);
+ main.innerHTML='<div class="play" id="play"><div class="ph"><div class="kicker">'+e(o.k||o.n)+'</div><button class="btn" id="reset" style="min-height:40px;font-size:18px">Restart</button></div>'+
+ (sets.length>1?'<div class="sets">'+sets.map(s=>'<button data-set="'+e(s)+'" class="'+(s===S.set?"on":"")+'">'+e(s)+'</button>').join("")+'</div>':'')+
+ '<div class="stage" id="stage">'+body()+'</div><div class="foot"><button class="btn" id="prev">Back</button><span class="score" id="sc">'+counter()+'</span><button class="btn red" id="next">Next</button></div></div>'}
+function counter(){const n=S.items.length;return S.i<n?(S.i+1)+" / "+n:"Done"}
+function done(){return S.i>=S.items.length}
+function body(){const {o}=S,it=S.items[S.i];
+ if(o.type==="deck"){if(done())return '<div class="hero">That\'s the lot</div>';
+  return '<img class="deckimg'+(o.answers?' short':'')+'" src="'+C+it+'.webp" alt="">'+(o.answers?(S.shown?'<div class="ans">'+e(o.answers[S.i])+'</div>':'<div class="choices"><button class="red" data-act="show">Answer</button></div>'):'')}
+ if(o.type==="pick"){if(done()){const t=o.teams;const P=S.picks.map((p,k)=>p&&{p,k}).filter(Boolean);let h='<div class="hero" style="font-size:40px">'+(t?"Your XI":"Your picks")+'</div><ul class="list" style="columns:2;column-gap:10px">'+P.map(({p,k})=>'<li style="break-inside:avoid;padding:5px 4px;font-size:16px"><i style="font-size:18px">'+(S.items[k][0]||k+1)+'</i>'+e(p.name)+'</li>').join("")+'</ul>';
+   if(t){const a=P.filter(x=>x.p.side===0).length;h+='<div class="hero" style="font-size:40px">'+t[0]+' '+a+' · '+t[1]+' '+(P.length-a)+'</div>'}return h}
+  const t=o.teams;return (it[0]?'<div class="sub">'+e(it[0])+'</div>':'')+pkb(0,it[1])+'<div class="or">or</div>'+pkb(1,it[2])+'<div class="sub">Tap the fan\'s pick, then swipe for the next one.</div>'}
+ if(o.type==="sbs"){if(done())return '<div class="hero" style="font-size:44px">Card done</div><ul class="list">'+S.picks.map(p=>'<li>Start <b>'+e(p.Start)+'</b> · Bench '+e(p.Bench)+' · Sell '+e(p.Sell)+'</li>').join("")+'</ul>';
+  const u=S.used;return '<div class="trio">'+it.map((p,k)=>'<div class="row"><b>'+e(p)+'</b>'+["Start","Bench","Sell"].map(v=>{const mine=u[v]===k;return '<button data-sbs="'+v+'" data-k="'+k+'" class="'+(mine?"on":"")+'" '+(u[v]!==undefined&&!mine?"disabled":"")+'>'+v+'</button>'}).join("")+'</div>').join("")+'</div>'}
+ if(o.type==="rank"){const n=S.items.length;let h='';
+  if(!done())h+='<div class="sub">Where does he go?</div><div class="hero">'+e(it)+'</div>';else h+='<div class="hero" style="font-size:44px">Final ranking</div>';
+  h+='<div class="nums">'+rng(n).map(k=>S.slots[k]!==undefined?'<button class="used" disabled>'+k+'<br>'+e(S.items[S.slots[k]])+'</button>':'<button data-num="'+k+'" '+(done()?"disabled":"")+'>'+k+'</button>').join("")+'</div>';return h}
+ if(o.type==="silent"){if(done()){const hit=S.picks.map((p,k)=>p?S.items[k]:null).filter(Boolean);return '<div class="hero" style="font-size:44px">They said TEAM at</div><ul class="list">'+(hit.length?hit.map(c=>'<li>'+e(c)+'</li>').join(""):'<li>Nothing! Stayed silent all the way</li>')+'</ul>'}
+  const on=S.picks[S.i]===1;return '<div class="sub">'+e(S.set)+'</div><button class="pk '+(on?"on":"")+'" data-sil="1"><span class="hero">'+e(it)+'</span></button><div class="sub">'+(on?"They said TEAM!":"<span class=ln>Swipe for the next club.</span><span class=ln>Tap the club if they say TEAM!</span>")+'</div>'}
+ if(o.type==="tf"){if(done())return '<div class="hero">'+S.score+' / '+S.items.length+'</div><div class="sub">correct</div>';
+  return '<div class="hero" style="font-size:clamp(34px,9vw,64px)">'+e(it[0])+'</div>'+(S.shown?'<div class="ans">'+e(it[2])+'</div><div class="sub">'+(S.last?"Right!":"Wrong!")+' Score '+S.score+'</div>':'<div class="choices two"><button class="ok" data-tf="1">True</button><button class="red" data-tf="0">False</button></div>')}
+ if(o.type==="quiz"){if(done()||S.t<=0)return '<div class="hero">'+S.score+' / '+S.items.length+'</div><div class="sub">'+(S.t<=0?"Time's up":"All 8 done")+'</div>';
+  return '<div class="clock60" id="c60">'+S.t+'</div>'+(S.running?'<div class="hero" style="font-size:clamp(32px,8vw,56px)">'+e(it[0])+'</div><div class="ans" style="font-size:24px">'+e(it[1])+'</div><div class="choices two"><button class="ok" data-q="1">Right</button><button data-q="0">Pass</button></div>':'<div class="choices"><button class="red" data-act="go">Start the minute</button></div>')}
+ if(o.type==="reveal"){if(done())return '<div class="hero">Card done</div>';
+  return '<div class="hero" style="font-size:clamp(34px,9vw,64px)">'+e(it[0])+'</div>'+(S.shown?'<div class="ans">'+e(it[1])+'</div>':'<div class="choices"><button class="red" data-act="show">Show the answer</button></div>')}
+ if(o.type==="whoami"){if(done())return '<div class="hero">'+S.score+' pts</div>';
+  const cl=it[1].slice(0,S.step+1);return '<div class="sub">Player '+(S.i+1)+' · worth '+(3-S.step)+'</div>'+cl.map((c,k)=>'<div class="hero" style="font-size:clamp(26px,7vw,44px);opacity:'+(k===S.step?1:.5)+'">'+(k+1)+': '+e(c)+'</div>').join("")+
+  (S.shown?'<div class="ans">'+e(it[0])+'</div>':'<div class="choices two">'+(S.step<2?'<button data-act="clue">Next clue</button>':'<button data-act="show">Reveal</button>')+'<button class="ok" data-act="got">Got it</button></div>')}
+ return ''}
+function pkb(k,name){const p=S.picks[S.i];const c=p?(p.side===k?"on":"off"):"";return '<button class="pk '+c+'" data-pick="'+k+'"><span class="hero">'+e(name)+'</span></button>'}
+function go(d){const n=S.items.length;
+ if(d>0){if(S.i<n){S.i++;S.shown=false;S.step=0;S.used={}}}
+ else if(S.i>0){S.i--;S.shown=false;S.step=0;S.used={};
+  if(S.o.type==="sbs")S.picks.length=Math.min(S.picks.length,S.i);
+  if(S.o.type==="rank"){for(const k in S.slots)if(S.slots[k]>=S.i)delete S.slots[k]}}
+ refresh()}
+function refresh(){const st=document.getElementById("stage");if(!st)return;st.innerHTML=body();document.getElementById("sc").textContent=counter();
+ if(S.o.type==="deck"&&!done()){const nx=S.items[S.i+1];if(nx){const p=new Image();p.src=C+nx+".webp"}}}
+main.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!S)return;const it=S.items[S.i];
+ if(b.dataset.set!==undefined){start(S.o,b.dataset.set);return}
+ if(b.id==="reset"){start(S.o,S.set);return}
+ if(b.id==="next"){go(1);return} if(b.id==="prev"){go(-1);return}
+ if(b.dataset.pick!==undefined){const s=+b.dataset.pick;const p=S.picks[S.i];if(p&&p.side===s)delete S.picks[S.i];else S.picks[S.i]={name:it[1+s],side:s};refresh();return}
+ if(b.dataset.sil!==undefined){S.picks[S.i]=S.picks[S.i]===1?0:1;refresh();return}
+ if(b.dataset.sbs){const v=b.dataset.sbs,k=+b.dataset.k;if(S.used[v]===k)delete S.used[v];else{for(const x in S.used)if(S.used[x]===k)delete S.used[x];S.used[v]=k}
+  if(Object.keys(S.used).length===3){S.picks[S.i]={Start:it[S.used.Start],Bench:it[S.used.Bench],Sell:it[S.used.Sell]};setTimeout(()=>go(1),350)}refresh();return}
+ if(b.dataset.num){S.slots[b.dataset.num]=S.i;go(1);return}
+ if(b.dataset.tf!==undefined){S.last=(+b.dataset.tf===it[1]);if(S.last)S.score++;S.shown=true;refresh();return}
+ if(b.dataset.q!==undefined){if(+b.dataset.q)S.score++;S.i++;refresh();if(done()){clearInterval(tm);S.running=false}return}
+ const a=b.dataset.act;
+ if(a==="show"){S.shown=true;refresh()}
+ if(a==="clue"){S.step++;refresh()}
+ if(a==="got"){S.score+=3-S.step;S.shown=true;refresh()}
+ if(a==="go"){S.running=true;S.t=60;refresh();clearInterval(tm);tm=setInterval(()=>{S.t--;const c=document.getElementById("c60");if(c)c.textContent=Math.max(S.t,0);if(S.t<=0){clearInterval(tm);S.running=false;refresh()}},1000)}
+});
+/* swipe: left = next, right = back */
+let sx=null,sy=null;
+main.addEventListener("touchstart",ev=>{if(!S||!document.getElementById("play"))return;const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener("touchend",ev=>{if(sx===null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(ev.target.closest(".sets"))return;go(dx<0?1:-1)}},{passive:true});
+function route(){clearInterval(tm);S=null;document.body.classList.toggle("playing",!!by[location.hash.slice(1)]);const h=location.hash.slice(1);if(by[h])start(by[h]);else if(h==="questions")questions();else if(h==="tips")tips();else games();window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>

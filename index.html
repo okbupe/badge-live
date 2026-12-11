@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Badge Sports | Studio run sheet</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header>
+ <div class="top">
+  <img src="assets/crest.png" alt="The Badge Sports">
+  <h1>Man City v Chelsea<small>Studio live · Sat 12 Dec · 5.30pm</small></h1>
+ </div>
+ <nav class="tabs"><a href="#topics" id="tb-topics">Topics</a><a href="#games" id="tb-games">Games</a><a href="#facts" id="tb-facts">Facts</a></nav>
+</header>
+<main id="main"></main>
+<footer>The Badge Sports · facts checked 11 Dec 2026</footer>
+<script>
+{
+const T=[
+{id:"t1",tip:"Get a straight yes or no from each host first, then let them argue it.",n:"City guilty: relegate them?",q:"City were found guilty on 114 of 115 charges. Should they be relegated?",
+ f:["Should their titles be taken off them?","Does this stain everything Pep won?","Did City cheat, or is everyone else just jealous?"],
+ g:"g8",gs:"Let's talk money: how much did these players actually cost?",
+ r:[["Premier League commission, Sep 2026","City guilty on 114 of the 115 charges. It found about £830m of owner money was booked as sponsorship over nine seasons. City deny wrongdoing and have appealed.","https://www.nbcnews.com/sports/soccer/man-city-guilty-almost-115-financial-charges-premier-league-says-rcna600523","NBC"],
+ ["The appeal, this month","Heard in December. No punishment yet; any sanction is expected in 2027, and points deductions are among the options.","https://www.football365.com/news/man-city-ffp-financial-times-when-hit-sanctions-114-charges","Football365 (FT report)"],
+ ["The Times, Dec 2026","Senior civil servants see the appeal being rejected as the <q>most likely outcome</q>.","https://www.thisisanfield.com/2026/12/man-city-appeal-uk-government-114-charges-premier-league/","This Is Anfield"]]},
+{id:"t2",tip:"Ask the chat: boo him or clap him? Read out a couple of replies.",n:"Maresca's return",q:"Maresca left Chelsea and now manages City. Did he betray Chelsea?",
+ f:["Should Chelsea fans boo him at the Etihad, or thank him?","He says he can't talk about how he left. What is he hiding?","Who got the better deal: Maresca or Chelsea?"],
+ g:"g1",gs:"He knows both clubs, so let's settle it: prime City against prime Chelsea.",
+ r:[["Dec 2025, after beating Everton","Maresca: <q>the last 48 hours have been the worst 48 hours since I joined the club, because many people didn't support us.</q> He never said who he meant.","https://www.si.com/soccer/enzo-maresca-surprise-chelsea-rant-everton-win","SI"],
+ ["1 Jan 2026, Chelsea statement","He left after 18 months: <q>Enzo and the club believe a change gives the team the best chance of getting the season back on track.</q> ESPN's sources said relations with the bosses had broken down, and talks with City played a part.","https://www.espn.com/soccer/story/_/id/47469870/chelsea-confirm-enzo-maresca-exit-amid-poor-premier-league-run-breakdown-relations","ESPN"],
+ ["Summer 2026","City appointed him to replace Guardiola and paid Chelsea compensation.","https://www.foxsports.com/articles/soccer/man-city-hires-maresca-to-replace-guardiola-as-manager-after-paying-compensation-to-chelsea","Fox Sports"],
+ ["Press conference, 11 Dec 2026","On his exit: <q>I can't talk. I would like to, but I can't.</q> He also says he has no regrets.","https://arabnews.com/football/man-city-boss-maresca-cannot-speak-about-chelsea-exit-ahead-of-reunion-3016122","Arab News"]]},
+{id:"t3",tip:"Make each host blame one name: Clearlake, Boehly, Rosenior or the players.",n:"Chelsea: who's to blame?",q:"Chelsea have had three permanent managers in 2026. Who's to blame: the owners or the managers?",
+ f:["Rosenior signed until 2032 and lasted under four months. Was that ever going to work?","Boehly has sold up and Clearlake now run the club. Better or worse?","Will Xabi Alonso last, or is he next?"],
+ r:[["6 Jan 2026","Liam Rosenior appointed after Maresca, on a contract to 2032.","https://www.aljazeera.com/sports/2026/1/6/rosenior-confirms-chelsea-deal-to-replace-maresca-at-premier-league-club","Al Jazeera"],
+ ["22 Apr 2026","Rosenior sacked after five straight league defeats without scoring. Club: results <q>have fallen below the necessary standards</q>.","https://www.espn.com/soccer/story/_/id/48559868","ESPN"],
+ ["17 May 2026","Xabi Alonso appointed on a four-year deal, starting 1 July. He is the current manager.","https://www.aljazeera.com/sports/2026/5/17/chelsea-appoint-xabi-alonso-as-new-manager-premier-league-club-says","Al Jazeera"],
+ ["16 Sep 2026","Boehly and Walter sold their stakes; Clearlake Capital took full control and Boehly gave up the chairman role.","https://www.espn.com/soccer/story/_/id/49960706/chelsea-clarlake-capital-todd-boehly-mark-walter-ownership","ESPN"]]},
+{id:"t4",tip:"Get a prediction: where do United finish? Bring it back at full time.",n:"United going down?",q:"Manchester United are in the relegation zone. Will they go down?",
+ f:["Who's to blame: the Glazers, Ratcliffe or the players?","Can Pochettino save them?","Would United going down be good for football?"],
+ g:"g2",gs:"City are playing right now: United's treble team or theirs?",
+ r:[["Table, 9 Dec 2026","United 19th on 11 points from 14 games.","https://sportnewsafrica.com/en/fixtures/premier-league/table/","table"],
+ ["Nov 2026","Carrick sacked after United's worst ever Premier League start, bottom three after 10 games. Pochettino appointed 13 Nov, contract to 2029.","https://www.aljazeera.com/sports/2026/11/13/manchester-united-new-manager-mauricio-pochettino-usa-soccer","Al Jazeera"],
+ ["Before the Coventry game","Fans blocked the team bus at Carrington; kick-off delayed 95 minutes, one arrest, two police officers injured.","https://www.espn.com/soccer/story/_/id/50691496/man-united-carrington-protest-coventry-premier-league","ESPN"],
+ ["v Roma, Champions League","Fans threw tennis balls on the pitch at 21 minutes, for 21 years of the Glazers.","https://www.espn.com/soccer/story/_/id/50371927/man-united-fans-throw-tennis-balls-field-show-discontent","ESPN"]]},
+{id:"t5",tip:"See Context below for the five decisions. Stick to those; if it drifts into VAR in general, pull it back.",five:["Gvardiol's late header hits Gyökeres' hand: no penalty after VAR","Doku's hair pulled (1)","Doku's hair pulled (2)","Gabriel's alleged elbow on Donnarumma before Arsenal's second equaliser","Dowman's studs-up tackle on Guéhi"],n:"Refs and Arsenal",q:"City have asked the referees to explain five decisions at Arsenal. Do Arsenal get the big calls?",
+ f:["Which club gets the most help from referees? Everyone answers at once.","Is VAR making football worse?"],
+ g:"g4",gs:"Let's see who you'd actually pick.",
+ r:[["After the 2-2 at the Emirates","City wrote to the referees' body (PGMOL) about the five decisions above.","https://www.skysports.com/football/news/13618539/man-city-complain-to-pro-ref-about-five-separate-incidents-in-controversial-arsenal-draw","Sky Sports"],
+ ["PGMOL's reply","Letter received; it will explain the decisions to City but is not expected to apologise.","https://www.goal.com/en/news/five-controversial-incidents-against-arsenal-manchester-city-demand-official-explanations-from-referees-body/blt9cf320fda014346a","Goal"]]},
+{id:"t6",tip:"Read Mourinho's quote out word for word first: it starts the row.",n:"Mourinho: 'we all know why'",q:"Mourinho says everyone knows why Real Madrid drop points in Spain. Is he right, or making excuses?",
+ f:["Is Mourinho back to his best?","Arsenal are top of the league but lost 4-2 at home to Madrid. Can they really win the title?"],
+ g:"g5",gs:"Since we're in Spain: Would You Rather, Europe edition.",
+ r:[["After Real Madrid won 4-2 at Arsenal (Champions League)","Mourinho, as reported in English: <q>If we are not performing better in La Liga, you know why... we all know why.</q> He named no referee.","https://worldsoccertalk.com/news/jose-mourinho-takes-a-shot-at-laliga-refereeing-after-real-madrids-perfect-champions-league-run/","World Soccer Talk"],
+ ["Table, 9 Dec 2026","Arsenal top on 31 points, City second on 27.","https://sportnewsafrica.com/en/fixtures/premier-league/table/","table"]]},
+{id:"t7",tip:"Ask the chat to vote City or Chelsea, then read out the split.",n:"Who's bigger?",q:"Chelsea or City: which is the bigger club? One reason, 5 seconds.",
+ f:["Is either of them bigger than United, Arsenal or Liverpool?","Champions League history or ten years of league titles: which makes a club bigger?","Who has the more passionate fans?"],
+ g:"g7",gs:"Let's test it."},
+{id:"t8",tip:"Bring back the United predictions from earlier.",n:"Full time",q:"Who's going home happy, and what changes after tonight?",
+ f:["Player of the match, and the most overrated player on the pitch.","Maresca against his old club: did he win the night?","Last one goes to the chat: read the best and worst reply out live."],}
+];
+const G=[
+{id:"g1",n:"Prime City v Prime Chelsea",how:"Each club at its best. Position by position, pick one. The other side argues once. Count at the end.",
+ l:["Čech or Ederson","Ivanović or Walker","Terry or Kompany","Carvalho or Dias","Ashley Cole or Cancelo","Makélélé or Rodri","Lampard or De Bruyne","Essien or Yaya Touré","Hazard or David Silva","Robben or Sterling","Drogba or Agüero"],x:"Bonus rounds: Drogba or Haaland. Palmer or Foden."},
+{id:"g2",n:"Treble v Treble",how:"United 1998/99 against City 2022/23. Pick one per position; more United or more City?",
+ l:["Schmeichel or Ederson","Gary Neville or Walker","Stam or Dias","Johnsen or Stones","Irwin or Aké","Keane or Rodri","Scholes or De Bruyne","Beckham or Bernardo Silva","Giggs or Grealish","Yorke or Julián Álvarez","Cole or Haaland"]},
+{id:"g3",n:"Would You Rather: Chelsea v City",how:"One pick each, no 'both'. 10 seconds.",
+ l:["Drogba or Agüero","Terry or Kompany","Lampard or De Bruyne","Makélélé or Rodri","Hazard or David Silva","Čech or Ederson","Palmer or Foden","Kanté or Fernandinho","Ashley Cole or Walker","Zola or Yaya Touré"]},
+{id:"g4",n:"Would You Rather: Premier League",how:"Legends from Arsenal, United, Liverpool and Spurs.",
+ l:["Henry or Rooney","Gerrard or Scholes","Vieira or Keane","Saka or Salah","Van Dijk or Ferdinand","Bergkamp or Cantona","Rice or Bruno Fernandes","Kane or Shearer","Fàbregas or Ødegaard","Son or Sterling"]},
+{id:"g5",n:"Would You Rather: Europe",how:"Real Madrid, Barcelona, Bayern and PSG.",
+ l:["Yamal or Mbappé","Kane or Lewandowski","Modrić or Xavi","Bellingham or Pedri","Ramos or Puyol","Vinícius or Neymar","Benzema or Suárez","Zidane or Iniesta","Casillas or Buffon","Ronaldinho or Kaká"]},
+{id:"g6",n:"Blind Ranking",how:"Read one name at a time. Each panellist puts it in a slot from 1 to 10 before hearing the next. No moving them later.",
+ l:["Thierry Henry","Eden Hazard","Kylian Mbappé","Frank Lampard","Zinedine Zidane","Didier Drogba","Harry Kane","Mohamed Salah","Erling Haaland","Wayne Rooney"],x:"Round two (super elites): Roberto Baggio, Pelé, Ronaldinho, Paolo Maldini, Ronaldo Nazário, Johan Cruyff, Franz Beckenbauer, Cristiano Ronaldo, Diego Maradona, Lionel Messi."},
+{id:"g7",n:"Stay Silent: bigger than Chelsea?",how:"Say: stay silent until you hear a club bigger than Chelsea, then say 'TEAM!'. Read the clubs one by one; 2 to 3 seconds of silence after each, 3 on the big ones. Then run it again as 'bigger than City'.",
+ l:["Brentford","Napoli","Tottenham","Ajax","Atlético Madrid","Juventus","Borussia Dortmund","Arsenal","AC Milan","Bayern Munich","Liverpool","Manchester United","Barcelona","Real Madrid"]},
+{id:"g8",n:"Higher or Lower: transfer fees",how:"Start from one fee: is the next higher or lower? Fees as widely reported in pounds.",
+ l:["Haaland to City, about £51m","Rodri to City, about £63m","Havertz to Chelsea, about £71m","Gvardiol to City, about £77m","Lukaku back to Chelsea, about £97.5m","Grealish to City, £100m","Rice to Arsenal, £105m","Enzo Fernández to Chelsea, about £107m","Caicedo to Chelsea, about £115m"]},
+{id:"g9",n:"True or False: this season",how:"Read it out; hands up for true. Answer underneath.",
+ l:[["City were found guilty on all 115 charges.","False: 114 of 115"],["Rosenior's Chelsea contract ran to 2032.","True"],["Pochettino has managed Chelsea before.","True: 2023/24"],["United's treble was in 2008.","False: 1999"],["Chelsea beat City in a Champions League final.","True: 2021, 1-0"],["A United game was delayed this season because fans blocked the team bus.","True: 95 minutes, v Coventry"],["Arsenal are top of the Premier League.","True (as of 9 Dec)"],["City beat Chelsea in the 2026 FA Cup final.","True: 1-0, Semenyo"],["Maresca managed Chelsea before City.","True: 18 months, to Jan 2026"]]},
+{id:"g10",n:"Name 3 in 10 seconds",how:"Start the timer. A fail is the clip.",timer:1,
+ l:["Three players who played for both Chelsea and City","Three Chelsea captains","Three City strikers before Haaland","Three players who played for both Real Madrid and United","Three Arsenal Invincibles"]}
+];
+const by=Object.fromEntries([...T,...G].map(o=>[o.id,o]));
+let st={};try{st=JSON.parse(localStorage.getItem("badge-st2")||"{}")}catch(e){}
+st.done=st.done||{};st.x=st.x||{};
+const save=()=>{try{localStorage.setItem("badge-st2",JSON.stringify(st))}catch(e){}};
+const main=document.getElementById("main");
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sent=h=>'<span class="ln">'+h.split(/(<q>.*?<\/q>)/).map((t,i)=>i%2?t:t.replace(/([.!?]) (?=[A-Z<])/g,'$1</span><span class="ln">')).join("")+'</span>';
+const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
+let from=null,tm=null;
+const tab=t=>["topics","games","facts"].forEach(k=>document.getElementById("tb-"+k).classList.toggle("on",k===t));
+function topics(){tab("topics");
+ main.innerHTML='<h2 class="sec">Topics</h2><div class="tiles">'+
+ T.map((o,i)=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+(i+1)+'. '+e(o.n)+'</b><span>'+ln(o.q)+'</span></a>').join("")+'</div>'}
+function games(){tab("games");
+ main.innerHTML='<h2 class="sec">Games</h2><div class="tiles">'+G.map(o=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
+function facts(){tab("facts");
+ const F=[["Kick-off","Sat 12 Dec, 5.30pm, Etihad Stadium (Sky Sports)"],["Last big meeting","FA Cup final, 16 May 2026: City 1-0 Chelsea (Semenyo)"],["Last season","Arsenal champions 2025/26; PSG beat Arsenal on penalties in the Champions League final"],["Table (9 Dec)","Arsenal 1st, 31 pts · City 2nd, 27 · Chelsea 7th, 22 · United 19th, 11"],["City manager","Enzo Maresca, since summer 2026 (replaced Guardiola)"],["Chelsea manager","Xabi Alonso, since 1 July 2026"],["Chelsea owners","Clearlake Capital, full control since 16 Sep 2026 (Boehly sold up)"],["United manager","Mauricio Pochettino, since Nov 2026 (Carrick sacked)"],["City's case","Guilty on 114 of 115 charges; appeal this month; no punishment yet"],["City team news","Kovačić and Cherki doubts; Semenyo back"],["Chelsea team news","Lacroix unlikely; no suspensions"]];
+ main.innerHTML='<h2 class="sec">Quick facts</h2><div class="box"><table class="facts">'+F.map(r=>'<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>').join("")+'</table></div><p class="note">Checked 11 Dec 2026. Confirm line-ups and any new results on the day. Team news: <a href="https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-chelsea-prediction-team-news-lineups_610876.html">Sports Mole preview</a>.</p>'}
+function topic(o){tab("topics");const i=T.indexOf(o),nx=T[i+1];
+ main.innerHTML='<div class="kicker">Topic '+(i+1)+' of '+T.length+'</div><div class="big">'+e(o.q)+'</div>'+
+ '<div class="grid"><div class="box"><h3>Follow-ups</h3><ul>'+o.f.map(x=>'<li>'+e(x)+'</li>').join("")+'</ul></div>'+(o.tip?'<div class="box tip"><h3>Tip</h3><p>'+ln(o.tip)+'</p></div>':'')+'</div>'+
+ '<div class="next">'+(o.g?'<a class="btn red" href="#'+o.g+'" data-from="'+o.id+'">Game: '+e(by[o.g].n)+'</a>':'')+(nx?'<a class="btn" data-rep href="#'+nx.id+'">Next: '+e(nx.n)+'</a>':'')+
+ '<button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'+
+ (o.g?'<p class="note">Into the game: <span class="say">"'+e(o.gs)+'"</span></p>':'')+
+ (o.r||o.five?'<div class="refs" id="context"><h3>Context</h3>'+(o.five?'<div class="ctx"><div class="when">The five decisions</div><ol>'+o.five.map(x=>'<li>'+e(x)+'</li>').join("")+'</ol></div>':'')+(o.r||[]).map(r=>'<div class="ctx"><div class="when">'+e(r[0])+'</div>'+sent(r[1])+'<a class="src" href="'+r[2]+'">Source: '+e(r[3])+'</a></div>').join("")+'</div>':'')}
+function game(o){tab("games");const back=from&&by[from]?from:null;
+ const li=o.l.map((x,k)=>{const t=Array.isArray(x)?e(x[0])+'<small>'+e(x[1])+'</small>':e(x);return '<li data-k="'+o.id+k+'" class="'+(st.x[o.id+k]?"x":"")+'"><i>'+(k+1)+'</i><span>'+t+'</span></li>'}).join("");
+ main.innerHTML='<div class="kicker">Game</div><div class="big">'+e(o.n)+'</div><div class="box" style="margin-bottom:12px"><p>'+ln(o.how)+'</p></div>'+
+ (o.timer?'<div class="timer"><b id="tv">10</b><button class="btn red" id="tgo">Start 10s</button></div>':'')+
+ '<ol class="pairs">'+li+'</ol><p class="note"><span class="ln">Tap an item once it\'s played.</span><span class="ln">Swipe left or right for the next or previous game.</span></p>'+(o.x?'<div class="box"><p>'+ln(o.x)+'</p></div>':'')+
+ '<div class="next">'+(back?'<a class="btn red" data-rep href="#'+back+'">Back to: '+e(by[back].n)+'</a>':'')+'<a class="btn" href="#topics">All topics</a><button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'}
+function route(){clearInterval(tm);const h=location.hash.slice(1),o=by[h];
+ if(o&&o.id[0]==="t")topic(o);else if(o)game(o);else if(h==="games")games();else if(h==="facts")facts();else topics();window.scrollTo(0,0)}
+main.addEventListener("click",ev=>{
+ const a=ev.target.closest("[data-from]");if(a)from=a.dataset.from;
+ const rp=ev.target.closest("a[data-rep]");if(rp){ev.preventDefault();location.replace(rp.getAttribute("href"));return}
+ const d=ev.target.closest("[data-done]");if(d){st.done[d.dataset.done]=!st.done[d.dataset.done];save();route();return}
+ const li=ev.target.closest("li[data-k]");if(li){st.x[li.dataset.k]=!st.x[li.dataset.k];li.classList.toggle("x");save()}
+ if(ev.target.id==="tgo"){clearInterval(tm);let t=10;const tv=document.getElementById("tv");tv.textContent=t;tm=setInterval(()=>{t--;tv.textContent=t>0?t:"TIME";if(t<=0)clearInterval(tm)},1000)}
+});
+let sx=null,sy=null;
+main.addEventListener("touchstart",ev=>{const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener("touchend",ev=>{if(sx===null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;const o=by[location.hash.slice(1)];if(!o)return;
+ const L=o.id[0]==="t"?T:G,i=L.indexOf(o),j=i+(dx<0?1:-1);if(j>=0&&j<L.length)location.replace("#"+L[j].id)},{passive:true});
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>
