@@ -35,6 +35,8 @@ function body(){const {o}=S,it=S.items[S.i];
   return (o.pre?'<div class="sub">'+e(o.pre)+'</div>':'')+H(name,"clamp(40px,12vw,88px)")+'<div class="choices" style="grid-template-columns:repeat('+Math.min(o.opts.length,2)+',1fr)">'+o.opts.map(v=>'<button data-opt="'+e(v)+'" class="'+(S.picks[S.i]===v?"ok":"")+'">'+e(v)+'</button>').join("")+'</div>'+(S.picks[S.i]&&note?'<div class="note2">'+e(note)+'</div>':'')}
  if(o.type==="ladder"){if(done())return H("His prices","44px")+'<ul class="list">'+S.items.map((n,k)=>'<li><i>'+e(S.picks[k]||"Not for sale")+'</i>'+e(n)+'</li>').join("")+'</ul>';
   const fee=o.fees[S.step];return '<div class="sub">'+e(o.pre)+'</div>'+H(it)+'<div class="clock60">'+e(fee)+'</div><div class="choices two"><button class="ok" data-lad="1">Sell</button><button class="red" data-lad="0">'+(S.step<o.fees.length-1?"No, higher":"Never")+'</button></div>'}
+ if(o.type==="versus"){const P=o.players;if(done()){const t=P.map(n=>S.picks.filter(x=>x===n).length);return H("Final score","44px")+'<ul class="list">'+P.map((n,k)=>'<li><i>'+t[k]+'</i>'+e(n)+'</li>').join("")+'</ul>'}
+  return '<div class="sub">'+e(P.join(" v "))+'</div>'+H(it,"clamp(40px,12vw,84px)")+'<div class="choices" style="grid-template-columns:repeat('+P.length+',1fr)">'+P.map(n=>'<button data-opt="'+e(n)+'" class="'+(S.picks[S.i]===n?"ok":"")+'" style="font-size:20px">'+e(n)+'</button>').join("")+'</div>'}
  if(o.type==="rank"){const n=S.items.length;let h='';
   if(!done())h+='<div class="sub">Where does he go?</div>'+H(it);else h+=H("Final ranking","44px");
   h+='<div class="nums">'+rng(n).map(k=>S.slots[k]!==undefined?'<button class="used" disabled>'+k+'<br>'+e(S.items[S.slots[k]])+'</button>':'<button data-num="'+k+'" '+(done()?"disabled":"")+'>'+k+'</button>').join("")+'</div>';return h}
@@ -42,7 +44,7 @@ function body(){const {o}=S,it=S.items[S.i];
   const on=S.picks[S.i]===1;return '<button class="pk '+(on?"on":"")+'" data-sil="1"><span class="hero">'+e(it)+'</span></button><div class="sub">'+(on?"He spoke! Ask him why.":"Tap the club if he speaks. Swipe for the next one.")+'</div>'}
  if(o.type==="qa"){if(done()){const v=o.verdict?o.verdict(S.score,S.items.length):"";return H(S.score+' / '+S.items.length)+(v?H(v,"40px"):'')}
   return H(it[0],"clamp(30px,8vw,54px)")+(S.shown?'<div class="ans">'+e(it[1])+'</div>':'<div class="sub">Answer, for you: '+e(it[1])+'</div><div class="choices two"><button class="ok" data-qa="1">Right</button><button class="red" data-qa="0">Wrong</button></div>')}
- if(o.type==="ask"){if(done())return H("Done");return H(it,"clamp(34px,9vw,64px)")}
+ if(o.type==="ask"){if(done())return H("Done");return (o.pre?'<div class="sub">'+e(o.pre)+'</div>':'')+H(it,"clamp(34px,9vw,64px)")}
  if(o.type==="sixty"){const ans=o.answers||[];
   return '<div class="clock60" id="c60">'+S.t+'</div>'+(o.guide?'<div class="sub">'+e(o.guide)+'</div>':'')+
   '<div class="choices two">'+(S.running?'<button class="ok" data-act="plus">Got one</button>':'<button class="red" data-act="go">'+(S.t<60?"Again":"Start 60s")+'</button>')+(ans.length?'<button data-act="show">'+(S.shown?"Hide":"Answers")+'</button>':'<button data-act="minus">Undo</button>')+'</div>'+
