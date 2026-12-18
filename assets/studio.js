@@ -16,7 +16,7 @@ function games(){tab("games");const GG=G.filter(o=>o.tab!=="trivia"),gold=GG.fil
 function trivia(){tab("trivia");const TQ=G.filter(o=>o.tab==="trivia");main.innerHTML='<h2 class="sec">Trivia</h2><div class="tiles">'+TQ.map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
 function tips(){tab("tips");main.innerHTML='<h2 class="sec">Tips</h2><div class="box"><ul>'+TIPS.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul></div>'}
 function start(o,setName){clearInterval(tm);const names=Object.keys(o.sets);setName=setName||names[0];
- S={o,set:setName,items:o.sets[setName],i:0,picks:[],score:0,step:0,used:{},slots:{},shown:false,t:60,running:false,count:0};draw()}
+ S={o,set:setName,items:o.sets[setName],i:0,picks:[],score:0,step:0,used:{},slots:{},shown:false,t:(o.secs||60),running:false,count:0};draw()}
 function draw(){const {o}=S;tab("games");const sets=Object.keys(o.sets);
  main.innerHTML='<div class="play" id="play"><div class="ph"><a class="btn" href="#" style="min-height:40px;font-size:18px">Games</a><div class="kicker">'+e(o.k||o.n)+'</div><button class="btn" id="reset" style="min-height:40px;font-size:18px">Restart</button></div>'+
  (sets.length>1?'<div class="sets">'+sets.map(s=>'<button data-set="'+e(s)+'" class="'+(s===S.set?"on":"")+'">'+e(s)+'</button>').join("")+'</div>':'')+
@@ -47,9 +47,9 @@ function body(){const {o}=S,it=S.items[S.i];
  if(o.type==="qa"){if(done()){const v=o.verdict?o.verdict(S.score,S.items.length):"";return H(S.score+' / '+S.items.length)+(v?H(v,"40px"):'')}
   return H(it[0],"clamp(30px,8vw,54px)")+(S.shown?'<div class="ans">'+e(it[1])+'</div>':'<div class="sub">Answer, for you: '+e(it[1])+'</div><div class="choices two"><button class="ok" data-qa="1">Right</button><button class="red" data-qa="0">Wrong</button></div>')}
  if(o.type==="ask"){if(done())return H("Done");return (o.pre?'<div class="sub">'+e(o.pre)+'</div>':'')+H(it,"clamp(34px,9vw,64px)")}
- if(o.type==="sixty"){const ans=o.answers||[];
-  return '<div class="clock60" id="c60">'+S.t+'</div>'+(o.guide?'<div class="sub">'+e(o.guide)+'</div>':'')+
-  '<div class="choices two">'+(S.running?'<button class="ok" data-act="plus">Got one</button>':'<button class="red" data-act="go">'+(S.t<60?"Again":"Start 60s")+'</button>')+(ans.length?'<button data-act="show">'+(S.shown?"Hide":"Answers")+'</button>':'<button data-act="minus">Undo</button>')+'</div>'+
+ if(o.type==="sixty"){const ans=Array.isArray(o.answers)?o.answers:((o.answers||{})[S.set]||[]);
+  return (o.showSet?H(S.set,"clamp(28px,7vw,46px)"):'')+'<div class="clock60" id="c60">'+S.t+'</div>'+(o.guide?'<div class="sub">'+e(o.guide)+'</div>':'')+
+  '<div class="choices two">'+(S.running?'<button class="ok" data-act="plus">Got one</button>':'<button class="red" data-act="go">'+(S.t<(S.o.secs||60)?"Again":"Start "+(S.o.secs||60)+"s")+'</button>')+(ans.length?'<button data-act="show">'+(S.shown?"Hide":"Answers")+'</button>':'<button data-act="minus">Undo</button>')+'</div>'+
   (S.shown?'<ul class="list" style="columns:2;column-gap:10px">'+ans.map(a=>'<li>'+e(a)+'</li>').join("")+'</ul>':'')}
  return ''}
 function pkb(k,name){const p=S.picks[S.i];const c=p?(p.side===k?"on":"off"):"";return '<button class="pk '+c+'" data-pick="'+k+'"><span class="hero">'+e(name)+'</span></button>'}
@@ -73,7 +73,7 @@ main.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!S
  if(a==="show"){S.shown=!S.shown;refresh()}
  if(a==="plus"){S.count++;refresh()}
  if(a==="minus"){S.count=Math.max(0,S.count-1);refresh()}
- if(a==="go"){S.running=true;S.t=60;S.count=0;S.shown=false;refresh();clearInterval(tm);tm=setInterval(()=>{S.t--;const c=document.getElementById("c60");if(c)c.textContent=Math.max(S.t,0);if(S.t<=0){clearInterval(tm);S.running=false;refresh()}},1000)}
+ if(a==="go"){S.running=true;S.t=(S.o.secs||60);S.count=0;S.shown=false;refresh();clearInterval(tm);tm=setInterval(()=>{S.t--;const c=document.getElementById("c60");if(c)c.textContent=Math.max(S.t,0);if(S.t<=0){clearInterval(tm);S.running=false;refresh()}},1000)}
 });
 let sx=null,sy=null;
 main.addEventListener("touchstart",ev=>{if(!S||!document.getElementById("play"))return;const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
