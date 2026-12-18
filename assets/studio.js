@@ -8,11 +8,12 @@ const by=Object.fromEntries(G.map(o=>[o.id,o]));
 const main=document.getElementById("main");
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
-const tab=t=>["games","tips"].forEach(k=>document.getElementById("tb-"+k).classList.toggle("on",k===t));
+const tab=t=>["games","trivia","tips"].forEach(k=>{const el=document.getElementById("tb-"+k);if(el)el.classList.toggle("on",k===t)});
 let S=null,tm=null;
-function games(){tab("games");const gold=G.filter(o=>o.gold),rest=G.filter(o=>!o.gold);
+function games(){tab("games");const GG=G.filter(o=>o.tab!=="trivia"),gold=GG.filter(o=>o.gold),rest=GG.filter(o=>!o.gold);
  const tile=(o,i)=>'<a href="#'+o.id+'">'+(o.gold?'<small class="gnum">New game '+(i+1)+'</small>':'')+'<b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>';
  main.innerHTML=(gold.length?'<h2 class="sec">New games</h2><div class="tiles gold">'+gold.map(tile).join("")+'</div>':'')+'<h2 class="sec">'+(gold.length?'More games':'Games')+'</h2><div class="tiles">'+rest.map(o=>tile(o)).join("")+'</div>'}
+function trivia(){tab("trivia");const TQ=G.filter(o=>o.tab==="trivia");main.innerHTML='<h2 class="sec">Trivia</h2><div class="tiles">'+TQ.map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
 function tips(){tab("tips");main.innerHTML='<h2 class="sec">Tips</h2><div class="box"><ul>'+TIPS.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul></div>'}
 function start(o,setName){clearInterval(tm);const names=Object.keys(o.sets);setName=setName||names[0];
  S={o,set:setName,items:o.sets[setName],i:0,picks:[],score:0,step:0,used:{},slots:{},shown:false,t:60,running:false,count:0};draw()}
@@ -41,8 +42,8 @@ function body(){const {o}=S,it=S.items[S.i];
  if(o.type==="rank"){const n=S.items.length;let h='';
   if(!done())h+='<div class="sub">Where does he go?</div>'+H(it);else h+=H("Final ranking","44px");
   h+='<div class="nums">'+rng(n).map(k=>S.slots[k]!==undefined?'<button class="used" disabled>'+k+'<br>'+e(S.items[S.slots[k]])+'</button>':'<button data-num="'+k+'" '+(done()?"disabled":"")+'>'+k+'</button>').join("")+'</div>';return h}
- if(o.type==="silent"){if(done()){const hit=S.picks.map((p,k)=>p?S.items[k]:null).filter(Boolean);return H("He spoke at","44px")+'<ul class="list">'+(hit.length?hit.map(c=>'<li>'+e(c)+'</li>').join(""):'<li>Nobody. Arsenal are the biggest, apparently.</li>')+'</ul>'}
-  const on=S.picks[S.i]===1;return '<button class="pk '+(on?"on":"")+'" data-sil="1"><span class="hero">'+e(it)+'</span></button><div class="sub">'+(on?"He spoke! Ask him why.":"Tap the club if he speaks. Swipe for the next one.")+'</div>'}
+ if(o.type==="silent"){if(done()){const hit=S.picks.map((p,k)=>p?S.items[k]:null).filter(Boolean);return H("He spoke at","44px")+'<ul class="list">'+(hit.length?hit.map(c=>'<li>'+e(c)+'</li>').join(""):'<li>'+e(o.none||"Nobody. Arsenal are the biggest, apparently.")+'</li>')+'</ul>'}
+  const on=S.picks[S.i]===1;return '<button class="pk '+(on?"on":"")+'" data-sil="1"><span class="hero">'+e(it)+'</span></button><div class="sub">'+(on?"He spoke! Ask him why.":(o.tap||"Tap the club if he speaks. Swipe for the next one."))+'</div>'}
  if(o.type==="qa"){if(done()){const v=o.verdict?o.verdict(S.score,S.items.length):"";return H(S.score+' / '+S.items.length)+(v?H(v,"40px"):'')}
   return H(it[0],"clamp(30px,8vw,54px)")+(S.shown?'<div class="ans">'+e(it[1])+'</div>':'<div class="sub">Answer, for you: '+e(it[1])+'</div><div class="choices two"><button class="ok" data-qa="1">Right</button><button class="red" data-qa="0">Wrong</button></div>')}
  if(o.type==="ask"){if(done())return H("Done");return (o.pre?'<div class="sub">'+e(o.pre)+'</div>':'')+H(it,"clamp(34px,9vw,64px)")}
@@ -78,6 +79,6 @@ let sx=null,sy=null;
 main.addEventListener("touchstart",ev=>{if(!S||!document.getElementById("play"))return;const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
 main.addEventListener("touchend",ev=>{if(sx===null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(ev.target.closest(".sets"))return;go(dx<0?1:-1)}},{passive:true});
-function route(){clearInterval(tm);S=null;const h=location.hash.slice(1);document.body.classList.toggle("playing",!!by[h]);if(by[h])start(by[h]);else if(h==="tips")tips();else games();scrollTo(0,0)}
+function route(){clearInterval(tm);S=null;const h=location.hash.slice(1);document.body.classList.toggle("playing",!!by[h]);if(by[h])start(by[h]);else if(h==="tips")tips();else if(h==="trivia")trivia();else games();scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 }

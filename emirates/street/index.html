@@ -4,107 +4,69 @@
 <title>The Badge Sports | Emirates street games</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../../assets/style.css">
+<style>
+.gold a{border-top-color:#d4a017}
+.gnum{display:block;font-family:LG,Impact,sans-serif;font-size:17px;color:#d4a017;text-transform:uppercase;letter-spacing:.5px}
+.gnum::before{content:"★ "}
+.kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.playing{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.playing main{flex:1;min-height:0;width:100%;padding:10px 14px 8px}body.playing footer{display:none}
+.play{height:100%;display:flex;flex-direction:column;touch-action:pan-y;overflow:hidden}
+.stage{min-height:0;overflow:hidden}
+.pk{background:none;border:0;padding:4px 8px;border-radius:12px;width:100%}
+.pk .hero{display:block}
+.pk.on{background:var(--red)}
+.pk.off{opacity:.3}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ph .kicker{flex:1}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sets button{flex:none;background:#1d1d22;border:2px solid #333;border-radius:8px;padding:8px 12px;font-family:LG,Impact,sans-serif;font-size:19px;text-transform:uppercase}
+.sets button.on{background:var(--red);border-color:#fff}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:6px 0}
+.hero{font-family:LG,Impact,sans-serif;font-size:clamp(44px,13vw,96px);line-height:1;text-transform:uppercase}
+.or{font-family:LG,Impact,sans-serif;color:var(--red2);font-size:30px}
+.sub{color:var(--mute);font-size:16px}
+.ans{font-family:LG,Impact,sans-serif;font-size:34px;color:#ffd9d9;text-transform:uppercase}
+.choices{display:grid;gap:10px;width:100%}
+.choices.two{grid-template-columns:1fr 1fr}
+.choices button{min-height:64px;border:0;border-radius:12px;background:#2a2a30;font-family:LG,Impact,sans-serif;font-size:26px;text-transform:uppercase;padding:6px}
+.choices button.a{background:#6cabdd;color:#000}.choices button.b{background:#034694}
+.choices button.red{background:var(--red)}
+.choices button.ok{background:#1f7a3a}
+.choices button:disabled{opacity:.28}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+.nums button{min-height:58px;border:0;border-radius:10px;background:#2a2a30;font-family:LG,Impact,sans-serif;font-size:30px}
+.nums button.used{background:#111;border:1px solid #333;font-size:12px;font-family:system-ui;color:#888;line-height:1.1}
+.trio{width:100%;display:grid;gap:8px}
+.trio .row{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;background:#16161a;border-radius:10px;padding:8px}
+.trio .row b{font-family:LG,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;text-align:left}
+.trio .row button{min-height:48px;min-width:64px;border:0;border-radius:8px;background:#2a2a30;font-size:14px;font-weight:700}
+.trio .row button.on{background:var(--red)}
+.trio .row button:disabled{opacity:.25}
+.score{font-family:LG,Impact,sans-serif;font-size:24px}
+.foot{display:flex;gap:8px;justify-content:space-between;padding-top:8px}
+.list{list-style:none;padding:0;margin:0;width:100%;text-align:left}
+.list li{padding:8px 10px;border-bottom:1px solid var(--line);font-size:18px}
+.list li i{font-style:normal;color:var(--red2);font-family:LG,Impact,sans-serif;font-size:22px;margin-right:8px}
+.clock60{font-family:LG,Impact,sans-serif;font-size:64px;color:var(--red2)}
+.deckimg{max-width:100%;max-height:calc(100dvh - 330px);border-radius:10px}
+.deckimg.short{max-height:calc(100dvh - 400px)}
+
+.how{color:var(--mute);font-size:14px;line-height:1.3;margin-bottom:4px}
+.note2{color:#ffd9d9;font-size:16px;max-width:520px}
+.trio{display:grid;gap:8px;width:100%}
+.ph a.btn{flex:none;text-decoration:none;display:inline-flex;align-items:center}
+</style>
 </head><body>
 <header>
  <div class="top">
   <img src="../../assets/crest.png" alt="The Badge Sports">
   <h1>Arsenal v Man United<small>Street games · Emirates · Sun 20 Dec</small></h1>
  </div>
- <nav class="tabs"><a href="#games" id="tb-games">Games</a><a href="#trivia" id="tb-trivia">Trivia</a></nav>
+ <nav class="tabs"><a href="#games" id="tb-games">Games</a><a href="#trivia" id="tb-trivia">Trivia</a><a href="#tips" id="tb-tips">Tips</a></nav>
 </header>
 <main id="main"></main>
-<footer>The Badge Sports · facts checked 18 Dec 2026 · never say a fan's name or where they're from on camera</footer>
-<script>
-{
-const T=[];
-const G=[
-{id:"g1",n:"Would you rather: Arsenal v Europe",how:"One pick, no 'both'. Make them say why on the close ones.",
- l:["Saka or Lamine Yamal","Henry or Ronaldo Nazário","Bergkamp or Zidane","Vieira or Pirlo","Ødegaard or Pedri","Rice or Vitinha","Saliba or Maldini","Tony Adams or Sergio Ramos","Ashley Cole or Roberto Carlos","Cazorla or Iniesta","Seaman or Buffon","Gyökeres or Harry Kane","Havertz or Mbappé","Pires or Figo","Ian Wright or Shevchenko"]},
-{id:"g2",n:"Stay silent: better than Henry?",how:"Say: stay silent until you hear a striker better than Thierry Henry, then shout 'Henry!'. Read the names one by one. Leave 2 to 3 seconds of silence after each, 3 on the big ones.",
- l:["Ian Wright","Didier Drogba","Wayne Rooney","Andriy Shevchenko","Karim Benzema","Luis Suárez","Zlatan Ibrahimović","Robert Lewandowski","Harry Kane","Erling Haaland","Kylian Mbappé","Ronaldo Nazário","Cristiano Ronaldo","Lionel Messi"],x:"Round two: stay silent until you hear a midfielder better than Patrick Vieira. Rice, Keane, Gerrard, Lampard, Pirlo, Kroos, Modrić, Xavi, Iniesta, Zidane."},
-{id:"g3",n:"Pick one from four",how:"Read the row. The fan picks one. By the end they've built a five-a-side: is it more Arsenal or more Europe?",
- l:["Goal: Seaman, Raya, Buffon or Casillas","Defence: Tony Adams, Saliba, Maldini or Sergio Ramos","Midfield: Vieira, Rice, Xavi or Modrić","Attack: Bergkamp, Ødegaard, Zidane or Ronaldinho","Up front: Henry, Saka, Messi or Cristiano Ronaldo"]},
-{id:"g4",n:"Would you take it?",how:"Read the deal. Yes or no, then one reason.",
- l:["Arsenal win the Champions League, but finish 10th in the league.","Saka leaves for Real Madrid for £200m.","Arsenal win the league three years in a row, but never the Champions League.","Swap Rice for any Barcelona player you want.","Arteta leaves for Real Madrid, Arsenal get Guardiola.","Lose to United on Sunday, but win the league in May.","Sell Saliba to PSG for £150m.","Henry comes back as manager."]},
-{id:"g5",n:"Blind ranking: Arsenal v Europe",how:"Read one name at a time. The fan puts it in a slot from 1 to 10 before hearing the next. No moving them later.",
- l:["Thierry Henry","Lionel Messi","Dennis Bergkamp","Lamine Yamal","Patrick Vieira","Zinedine Zidane","Bukayo Saka","Ronaldinho","Paolo Maldini","Ronaldo Nazário"]},
-{id:"g6",n:"Name 3 in 10 seconds",how:"Start the timer. A fail is the clip.",timer:1,
- l:[["Three players who played for Arsenal and Barcelona","Henry, Fàbregas, Overmars, Petit, Van Bronckhorst, Hleb, Song, Vermaelen, Alexis Sánchez, Aubameyang, Bellerín"],["Three Arsenal players who won the World Cup","Vieira, Petit, Henry, Pires, Gilberto Silva, Fàbregas, Özil, Mertesacker, Podolski, Mustafi, Giroud, Emiliano Martínez, Raya, Zubimendi, Merino"],["Three clubs that have won the Champions League","Real Madrid, AC Milan, Bayern, Liverpool, Barcelona, Ajax, Inter, Man United, Juventus, Chelsea, Porto, Man City, PSG, Dortmund, Marseille (old European Cup winners count too)"],["Three players who scored in a Champions League final","Havertz, Dembélé, Sol Campbell, Rodri, Vinícius, Carvajal, Salah, Origi, Bale, Benzema, Mané, Ronaldo, Messi, Ramos, Drogba, Lampard, Rooney, Suárez"],["Three Arsenal captains","Ødegaard, Xhaka, Aubameyang, Koscielny, Mertesacker, Arteta, Vermaelen, Van Persie, Fàbregas, Gallas, Henry, Vieira, Tony Adams"]]}
-];
-const Q=[
-["Who scored Arsenal's goal in the 2006 Champions League final?","Sol Campbell (lost 2‑1 to Barcelona, Paris)"],
-["Who beat Arsenal in last May's Champions League final?","PSG, on penalties after 1‑1 (Budapest, May 2026)"],
-["Arsenal have won two European trophies. Name them.","Fairs Cup 1970 and Cup Winners' Cup 1994"],
-["Who scored the winner in the 1994 Cup Winners' Cup final?","Alan Smith, 1‑0 v Parma"],
-["Who scored from near halfway to beat Arsenal in the 1995 Cup Winners' Cup final?","Nayim, for Real Zaragoza"],
-["Who is Arsenal's all-time top scorer?","Thierry Henry, 228 goals"],
-["Which club did Henry join when he left Arsenal in 2007?","Barcelona"],
-["Which club did Arsenal sign Bergkamp from?","Inter Milan"],
-["Which club did Arsenal sign Vieira from?","AC Milan"],
-["Which club did Arsenal sign Ødegaard from?","Real Madrid"],
-["Which club has won the most European Cups?","Real Madrid, 15"],
-["Who won the Champions League in 2025?","PSG, 5‑0 v Inter"],
-["Who is the Champions League's all-time top scorer?","Cristiano Ronaldo"],
-["Which English club has won the most European Cups?","Liverpool, 6"],
-["What year did Arsenal move to the Emirates?","2006"],
-["How many league games did Arsenal go unbeaten?","49"],
-["Which club did Arteta play for before Arsenal?","Everton"],
-["Which club did Arsenal sign Rice from, and for how much?","West Ham, £100m plus £5m add-ons (accept £100m or £105m)"],
-["Who won Euro 2024?","Spain"],
-["Who won the 2025 Ballon d'Or?","Ousmane Dembélé"],
-["Name one of the Arsenal players who won the 1998 World Cup with France.","Vieira, Petit, Henry or Pires (all four played for Arsenal)"],
-["Who won the 2026 World Cup?","Spain, 1‑0 v Argentina after extra time (Ferran Torres)"],
-["Name an Arsenal player in Spain's World Cup-winning squad.","Raya, Zubimendi or Merino"],
-["Who won the 2026 Ballon d'Or?","Harry Kane, the first English winner since Michael Owen"]
-];
-const by=Object.fromEntries([...T,...G].map(o=>[o.id,o]));
-let st={};try{st=JSON.parse(localStorage.getItem("badge-emi-st")||"{}")}catch(e){}
-st.done=st.done||{};st.x=st.x||{};
-const save=()=>{try{localStorage.setItem("badge-emi-st",JSON.stringify(st))}catch(e){}};
-const main=document.getElementById("main");
-const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const sent=h=>'<span class="ln">'+h.split(/(<q>.*?<\/q>)/).map((t,i)=>i%2?t:t.replace(/([.!?]) (?=[A-Z<])/g,'$1</span><span class="ln">')).join("")+'</span>';
-const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
-let from=null,tm=null;
-const tab=t=>["games","trivia"].forEach(k=>document.getElementById("tb-"+k).classList.toggle("on",k===t));
-function topics(){tab("topics");
- main.innerHTML='<h2 class="sec">Topics</h2><div class="tiles">'+
- T.map((o,i)=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+(i+1)+'. '+e(o.n)+'</b><span>'+ln(o.q)+'</span></a>').join("")+'</div>'}
-function games(){tab("games");
- main.innerHTML='<h2 class="sec">Games</h2><div class="tiles">'+G.map(o=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
-function trivia(){tab("trivia");
- main.innerHTML='<h2 class="sec">Trivia</h2><div class="box" style="margin-bottom:12px"><p><span class="ln">Read the question. Give them 5 seconds.</span><span class="ln">Answer underneath: only you can see it.</span></p></div><ol class="pairs">'+Q.map((x,k)=>'<li data-k="q'+k+'" class="'+(st.x["q"+k]?"x":"")+'"><i>'+(k+1)+'</i><span>'+e(x[0])+'<small>'+e(x[1])+'</small></span></li>').join("")+'</ol><p class="note">Tap a question once it has been asked.</p>'}
-function facts(){tab("facts");
- const F=[["Kick-off","Sun 20 Dec, 4.30pm, Emirates Stadium (Sky Sports)"],["Table (14 Dec)","Arsenal 1st, 34 pts · City 2nd, 28 · Brighton 3rd, 27 · Liverpool 4th, 26"],["Bottom (14 Dec)","Sunderland 17th, 13 · Ipswich 18th, 12 · United 19th, 11 · Palace 20th, 11 (on goal difference)"],["Arsenal manager","Mikel Arteta, since 20 Dec 2019 (seven years on Sunday)"],["United manager","Mauricio Pochettino, since Nov 2026 (Carrick sacked)"],["Last meeting","Arsenal 2-3 United, 25 Jan 2026 (Cunha 87')"],["Last results","Arsenal 4-1 Bournemouth · Palace 2-1 United (both 13 Dec)"],["Arsenal team news","Saka out (quad). Zubimendi back in training, may make the squad"],["United team news","Out: Šeško, Yoro, Ugarte. Doubts: Cunha, De Ligt, Martínez. Heaven fit"],["Head to head","246 games: United 100 wins, Arsenal 91, 55 draws (to Jan 2026)"],["Honours","League: United 20, Arsenal 14 · FA Cup: Arsenal 14, United 13 · European Cup: United 3, Arsenal 0"],["Return game","Old Trafford, 27 Feb 2027"]];
- main.innerHTML='<h2 class="sec">Quick facts</h2><div class="box"><table class="facts">'+F.map(r=>'<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>').join("")+'</table></div><p class="note">Checked 18 Dec 2026. Saturday\'s games can change the table: check it on the day, and the line-ups an hour before kick-off. Team news: <a href="https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-man-utd-prediction-team-news-lineups_611440.html">Sports Mole preview</a>.</p>'}
-function topic(o){tab("topics");const i=T.indexOf(o),nx=T[i+1];
- main.innerHTML='<div class="kicker">Topic '+(i+1)+' of '+T.length+'</div><div class="big">'+e(o.q)+'</div>'+
- '<div class="grid"><div class="box"><h3>Follow-ups</h3><ul>'+o.f.map(x=>'<li>'+e(x)+'</li>').join("")+'</ul></div>'+(o.tip?'<div class="box tip"><h3>Tip</h3><p>'+ln(o.tip)+'</p></div>':'')+'</div>'+
- '<div class="next">'+(o.g?'<a class="btn red" href="#'+o.g+'" data-from="'+o.id+'">Game: '+e(by[o.g].n)+'</a>':'')+(nx?'<a class="btn" data-rep href="#'+nx.id+'">Next: '+e(nx.n)+'</a>':'')+
- '<button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'+
- (o.g?'<p class="note">Into the game: <span class="say">"'+e(o.gs)+'"</span></p>':'')+
- (o.r||o.five?'<div class="refs" id="context"><h3>Context</h3>'+(o.five?'<div class="ctx"><div class="when">The five decisions</div><ol>'+o.five.map(x=>'<li>'+e(x)+'</li>').join("")+'</ol></div>':'')+(o.r||[]).map(r=>'<div class="ctx"><div class="when">'+e(r[0])+'</div>'+sent(r[1])+'<a class="src" href="'+r[2]+'">Source: '+e(r[3])+'</a></div>').join("")+'</div>':'')}
-function game(o){tab("games");const back=from&&by[from]?from:null;
- const li=o.l.map((x,k)=>{const t=Array.isArray(x)?e(x[0])+'<small>'+e(x[1])+'</small>':e(x);return '<li data-k="'+o.id+k+'" class="'+(st.x[o.id+k]?"x":"")+'"><i>'+(k+1)+'</i><span>'+t+'</span></li>'}).join("");
- main.innerHTML='<div class="kicker">Game</div><div class="big">'+e(o.n)+'</div><div class="box" style="margin-bottom:12px"><p>'+ln(o.how)+'</p></div>'+
- (o.timer?'<div class="timer"><b id="tv">10</b><button class="btn red" id="tgo">Start 10s</button></div>':'')+
- '<ol class="pairs">'+li+'</ol><p class="note"><span class="ln">Tap an item once it\'s played.</span><span class="ln">Swipe left or right for the next or previous game.</span></p>'+(o.x?'<div class="box"><p>'+ln(o.x)+'</p></div>':'')+
- '<div class="next">'+(back?'<a class="btn red" data-rep href="#'+back+'">Back to: '+e(by[back].n)+'</a>':'')+'<a class="btn" href="#games">All games</a><button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'}
-function route(){clearInterval(tm);const h=location.hash.slice(1),o=by[h];
- if(o&&o.id[0]==="t")topic(o);else if(o)game(o);else if(h==="trivia")trivia();else games();window.scrollTo(0,0)}
-main.addEventListener("click",ev=>{
- const a=ev.target.closest("[data-from]");if(a)from=a.dataset.from;
- const rp=ev.target.closest("a[data-rep]");if(rp){ev.preventDefault();location.replace(rp.getAttribute("href"));return}
- const d=ev.target.closest("[data-done]");if(d){st.done[d.dataset.done]=!st.done[d.dataset.done];save();route();return}
- const li=ev.target.closest("li[data-k]");if(li){st.x[li.dataset.k]=!st.x[li.dataset.k];li.classList.toggle("x");save()}
- if(ev.target.id==="tgo"){clearInterval(tm);let t=10;const tv=document.getElementById("tv");tv.textContent=t;tm=setInterval(()=>{t--;tv.textContent=t>0?t:"TIME";if(t<=0)clearInterval(tm)},1000)}
-});
-let sx=null,sy=null;
-main.addEventListener("touchstart",ev=>{const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
-main.addEventListener("touchend",ev=>{if(sx===null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
- if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;const o=by[location.hash.slice(1)];if(!o)return;
- const L=o.id[0]==="t"?T:G,i=L.indexOf(o),j=i+(dx<0?1:-1);if(j>=0&&j<L.length)location.replace("#"+L[j].id)},{passive:true});
-addEventListener("hashchange",route);route();
-}
-</script>
+<footer>The Badge Sports · street games · facts checked 18 Dec 2026</footer>
+<script>window.GAMES=[{"id": "trade", "gold": 1, "n": "Would you trade Saka for...", "k": "Trade Saka for", "type": "opts", "opts": ["Trade", "Keep"], "pre": "Would you trade Bukayo Saka for", "how": "Ten players from Europe's big clubs, one at a time. Trade or keep? Make them say why on every one.", "sets": {"Card": ["Lamine Yamal", "Kylian Mbappé", "Harry Kane", "Vinícius Jr", "Erling Haaland", "Ousmane Dembélé", "prime Ronaldinho", "prime Cristiano Ronaldo", "prime Kaká", "prime Arjen Robben"]}}, {"id": "rate", "gold": 1, "n": "Rate them out of 10", "k": "Rate him out of 10", "type": "opts", "opts": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "cols": 5, "endT": "Their ratings", "how": "Europe's stars, one at a time. A straight number out of 10, no thinking.", "sets": {"Card": ["Mbappé", "Lamine Yamal", "Harry Kane", "Vinícius Jr", "Bellingham", "Dembélé", "Pedri", "Haaland", "Kvaratskhelia", "Bruno Fernandes", "Rashford", "Mourinho"]}}, {"id": "ouo", "gold": 1, "n": "Rated, overrated or underrated", "k": "Rated · Overrated · Underrated", "type": "opts", "opts": ["Overrated", "Rated", "Underrated"], "cols": 3, "endT": "Their verdicts", "how": "Arsenal and Europe mixed. A verdict straight away, then one line why.", "sets": {"Card": ["Ødegaard", "Bellingham", "Gyökeres", "Vinícius Jr", "Rice", "Pedri", "Havertz", "Harry Kane", "Saliba", "Mbappé", "Raya", "Dembélé", "Bruno Fernandes", "Lamine Yamal"]}}, {"id": "pen", "gold": 1, "n": "Sudden death: who do you want?", "k": "Sudden death", "type": "save", "sit": 1, "tag": "Picked", "endT": "Their picks", "how": "Everything rides on one moment, three names: one Arsenal, two from Europe. Tap the pick, then ask why not the others.", "sets": {"Card": [["A penalty to win the Champions League", "Saka", "Messi", "Cristiano Ronaldo"], ["Last kick, 20-yard free kick", "Henry", "Juninho", "Messi"], ["One on one, 90th minute", "Ian Wright", "Ronaldo Nazário", "Haaland"], ["Header to win the league", "Tony Adams", "Sergio Ramos", "Drogba"], ["Last-ditch tackle in a final", "Saliba", "Maldini", "Puyol"], ["Keeper for the shootout", "Raya", "Buffon", "Casillas"], ["Nothing on, 30 yards out", "Rice", "Roberto Carlos", "Gerrard"], ["Beat three men to win it", "Bergkamp", "Ronaldinho", "Lamine Yamal"]]}}, {"id": "poison", "gold": 1, "n": "Pick your poison", "k": "Pick your poison", "type": "pick", "how": "Two nightmares. They pick one, no 'neither'. Then make them live with it.", "sets": {"Card": [["Pick your poison", "Arsenal win the Champions League but finish 10th", "win the league but lose every Champions League game"], ["Pick your poison", "Saka joins Real Madrid", "Saliba joins PSG"], ["Pick your poison", "Lose to United on Sunday", "draw at home to the bottom side"], ["Pick your poison", "Spurs win the Champions League", "United win the league"], ["Pick your poison", "Arteta leaves for Real Madrid", "Mourinho manages Arsenal"], ["Pick your poison", "PSG beat you in another final", "go out in the first knockout round"]]}}, {"id": "versus", "n": "Arsenal or Europe: pick one", "k": "Arsenal or Europe", "type": "pick", "how": "One Arsenal, one European star. Tap their pick, one line why each time.", "sets": {"Card": [["", "Saka", "Lamine Yamal"], ["", "Henry", "Ronaldo Nazário"], ["", "Bergkamp", "Zidane"], ["", "Vieira", "Pirlo"], ["", "Ødegaard", "Pedri"], ["", "Rice", "Vitinha"], ["", "Saliba", "Maldini"], ["", "Tony Adams", "Sergio Ramos"], ["", "Ashley Cole", "Roberto Carlos"], ["", "Cazorla", "Iniesta"], ["", "Seaman", "Buffon"], ["", "Gyökeres", "Harry Kane"], ["", "Pires", "Figo"], ["", "Ian Wright", "Shevchenko"]]}}, {"id": "silent", "n": "Stay silent: better than Henry?", "k": "Stay silent", "type": "silent", "how": "Read the strikers slowly, 2 to 3 seconds after each, 3 on the big ones. They only speak for a striker better than Thierry Henry. Tap the name when they do, then ask why.", "tap": "Tap the name if they speak. Swipe for the next one.", "none": "Nobody. Henry is the best, apparently.", "sets": {"Strikers": ["Ian Wright", "Didier Drogba", "Wayne Rooney", "Andriy Shevchenko", "Karim Benzema", "Luis Suárez", "Zlatan Ibrahimović", "Robert Lewandowski", "Harry Kane", "Erling Haaland", "Kylian Mbappé", "Ronaldo Nazário", "Cristiano Ronaldo", "Lionel Messi"], "Midfielders (v Vieira)": ["Declan Rice", "Roy Keane", "Steven Gerrard", "Frank Lampard", "Andrea Pirlo", "Toni Kroos", "Luka Modrić", "Xavi", "Andrés Iniesta", "Zinedine Zidane"]}}, {"id": "steal", "n": "Steal one for Arsenal", "k": "Steal one", "type": "ask", "pre": "Steal ONE player, any era, for Arsenal from", "how": "One player from each club, any era, straight into this Arsenal team. Then ask: who drops out for him?", "sets": {"Card": ["Real Madrid", "Barcelona", "Bayern Munich", "PSG", "AC Milan", "Inter", "Juventus", "Man United"]}}, {"id": "xi60", "n": "Best XI, no Arsenal players, 60 seconds", "k": "No-Arsenal XI in 60", "type": "sixty", "guide": "Keeper first, then the back four, midfield, attack. Any club, any era, but no one who played for Arsenal.", "how": "Their best ever XI with no Arsenal players allowed. Start the clock, tap Got one for each name.", "sets": {"Clock": [0]}}, {"id": "blind", "n": "Blind ranking", "k": "Blind ranking", "type": "rank", "how": "A name comes up. They give it a number 1 to 5 before they see the next, and taken numbers are locked.", "sets": {"Round 1": ["Thierry Henry", "Lionel Messi", "Dennis Bergkamp", "Zinedine Zidane", "Bukayo Saka"], "Round 2": ["Patrick Vieira", "Ronaldinho", "Lamine Yamal", "Paolo Maldini", "Ronaldo Nazário"]}}, {"id": "q1", "tab": "trivia", "n": "Arsenal in Europe", "k": "Arsenal in Europe", "type": "qa", "how": "Eight questions on Arsenal's European nights. Tap Right or Wrong; the score comes at the end.", "verdict": "\"__VERDICT__\"", "sets": {"Questions": [["Who scored Arsenal's goal in the 2006 Champions League final?", "Sol Campbell (lost 2‑1 to Barcelona, Paris)"], ["Who beat Arsenal in last May's Champions League final?", "PSG, on penalties after 1‑1 (Budapest)"], ["Arsenal have won two European trophies. Name one.", "Fairs Cup 1970 or Cup Winners' Cup 1994"], ["Who scored the winner in the 1994 Cup Winners' Cup final?", "Alan Smith, 1‑0 v Parma"], ["Who scored from near halfway to beat Arsenal in the 1995 Cup Winners' Cup final?", "Nayim, for Real Zaragoza"], ["Which club did Henry join when he left Arsenal in 2007?", "Barcelona"], ["Which club did Arsenal sign Bergkamp from?", "Inter Milan"], ["Which club did Arsenal sign Ødegaard from?", "Real Madrid"]]}}, {"id": "q2", "tab": "trivia", "n": "European cups", "k": "European cups", "type": "qa", "how": "Eight on the Champions League, old and new.", "verdict": "\"__VERDICT__\"", "sets": {"Questions": [["Which club has won the most European Cups?", "Real Madrid, 15"], ["Who won the Champions League in 2025?", "PSG, 5‑0 v Inter"], ["Who is the Champions League's all-time top scorer?", "Cristiano Ronaldo"], ["Which English club has won the most European Cups?", "Liverpool, 6"], ["Which club did Arsenal sign Vieira from?", "AC Milan"], ["Who won Euro 2024?", "Spain"], ["Who won the 2025 Ballon d'Or?", "Ousmane Dembélé"], ["Name one of the Arsenal players who won the 1998 World Cup with France.", "Vieira, Petit, Henry or Pires (all four played for Arsenal)"]]}}, {"id": "q3", "tab": "trivia", "n": "Arsenal and this year", "k": "Arsenal and this year", "type": "qa", "how": "Eight quick ones, Arsenal and 2026.", "verdict": "\"__VERDICT__\"", "sets": {"Questions": [["Who is Arsenal's all-time top scorer?", "Thierry Henry, 228 goals"], ["What year did Arsenal move to the Emirates?", "2006"], ["How many league games did Arsenal go unbeaten?", "49"], ["Which club did Arteta play for before Arsenal?", "Everton"], ["Which club did Arsenal sign Rice from?", "West Ham (£100m plus £5m add-ons)"], ["Who won the 2026 World Cup?", "Spain, 1‑0 v Argentina after extra time"], ["Name an Arsenal player in Spain's World Cup-winning squad.", "Raya, Zubimendi or Merino"], ["Who won the 2026 Ballon d'Or?", "Harry Kane, the first English winner since Michael Owen"]]}}];window.TIPS=["One game per fan. Each game is its own clip, so finish it before you stop someone new.", "Ask first: 'Who do you support?' Most will be Arsenal, but a United fan is gold for the poison and rating games.", "No thinking time on the quick ones: read the next card as soon as they answer.", "Make them explain the spicy picks: 'why?' is where the clip is.", "Trivia: the answer shows on your phone only. Keep the screen away from them.", "Tap their answers as you go; the last screen shows the full set for the camera.", "Never say a fan's name or where they are from on camera."];</script>
+<script src="../../assets/studio.js?v=9"></script>
 </body></html>
