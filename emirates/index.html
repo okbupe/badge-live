@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Badge Sports | Arsenal v Man United</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header>
+ <div class="top">
+  <img src="../assets/crest.png" alt="The Badge Sports">
+  <h1>Arsenal v Man United<small>At the Emirates · Sun 20 Dec · 4.30pm</small></h1>
+ </div>
+ <nav class="tabs"><a href="#topics" id="tb-topics">Topics</a><a href="#games" id="tb-games">Games</a><a href="#facts" id="tb-facts">Facts</a></nav>
+</header>
+<main id="main"></main>
+<footer>The Badge Sports · facts checked 18 Dec 2026 · never say a fan's name or where they're from on camera</footer>
+<script>
+{
+const T=[
+{id:"t1",tip:"Get a score from everyone first. Bring it back after the game.",n:"Revenge for January?",q:"United won 3‑2 here in January. Will they do it again on Sunday?",
+ f:["Score and first scorer, go.","Arsenal are top and United are 19th. Is this the biggest mismatch this fixture has ever had?","Who is the one player you fear from the other side?"],
+ g:"g2",gs:"Let's see if you really know this fixture: guess the score.",
+ r:[["25 Jan 2026, Emirates","Arsenal 2‑3 United. Cunha's curler won it in the 87th minute. Arsenal's goals: a Lisandro Martínez own goal and Merino. It was Arsenal's first home defeat of that season.","https://www.premierleague.com/en/news/4536856/arsenal-2-3-manchester-united-match-report-25-january-2026","Premier League"],
+ ["Table, 14 Dec 2026","Arsenal 1st on 34 points. United 19th on 11, level with Crystal Palace at the bottom.","https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League","Premier League table"]]},
+{id:"t2",tip:"Make them say yes or no before they explain.",n:"United going down?",q:"United are 19th. Will they get relegated?",
+ f:["Arteta says United are too good to go down. Respect, or mind games?","Pochettino says the squad is good enough to stay up. Is it?","Would United going down be good for football?"],
+ g:"g1",gs:"Big club or not? Let's test it: Arsenal or United, whose is it?",
+ r:[["13 Dec 2026, Crystal Palace 2‑1 United","Palace were bottom. Mateta scored twice. Sky called it United's worst start after 15 games in 86 years.","https://www.skysports.com/football/news/13623511/manchester-united-mauricio-pochettino-says-squad-good-enough-to-avoid-premier-league-relegation-despite-crystal-palace-defeat","Sky Sports"],
+ ["After the game, Pochettino","<q>For me, they are good enough [to stay up].</q>","https://www.skysports.com/football/news/13623511/manchester-united-mauricio-pochettino-says-squad-good-enough-to-avoid-premier-league-relegation-despite-crystal-palace-defeat","Sky Sports"],
+ ["18 Dec 2026, Arteta","Asked if United will go down: <q>No... First of all, because I know the manager quite well. Because of the history of that football club.</q>","https://www.irishtimes.com/sport/soccer/2026/12/18/manchester-united-are-too-good-to-go-down-says-mikel-arteta/","Irish Times"],
+ ["Records","United have conceded in 18 games in a row, their longest run since 1964. No away league win this season.","https://www.irishtimes.com/sport/soccer/2026/12/18/manchester-united-are-too-good-to-go-down-says-mikel-arteta/","Irish Times"]]},
+{id:"t3",tip:"Find a fan who says Pochettino out, and one who says give him time. Put them side by side.",n:"Pochettino: right man?",q:"Pochettino has the worst start of any United manager in 105 years. Is he the right man?",
+ f:["He says United don't need to spend big in January to survive. Agree?","He says United are still more attractive than 90% of clubs in the world. True?","Who would you have picked instead?"],
+ g:"g5",gs:"One word only: I say a name, you say one word.",
+ r:[["2 to 3 Dec 2026","After losing 2‑1 at Newcastle, he was the first United manager to lose his first three league games since John Chapman in 1921. Chapman's side went down that season.","https://www.goal.com/en/news/worst-start-in-105-years-manchester-united-disastrous-even-under-mauricio-pochettino/bltd76bba3cd0577424","GOAL"],
+ ["18 Dec 2026, press conference","Asked if United need big money in January: <q>Do you think that is the only way to survive? I don't believe that.</q>","https://sports.yahoo.com/soccer/articles/every-word-mauricio-pochettino-pre-103500011.html","Yahoo Sports"],
+ ["Same press conference","<q>United is still more attractive than 90% of the clubs in the world.</q>","https://sports.yahoo.com/soccer/articles/every-word-mauricio-pochettino-pre-103500011.html","Yahoo Sports"]]},
+{id:"t4",tip:"Ask the United fans first. Then ask an Arsenal fan if they'd want him.",n:"Rashford's night out",q:"Rashford was pictured out at 3.30am after losing to Palace. Should he start on Sunday?",
+ f:["It was his day off. Is this a story at all?","Is Rashford still good enough for United?","Would you rather have Rashford or Gyökeres right now?"],
+ r:[["14 Dec 2026, early hours","Rashford was reportedly pictured in a London club at 3.30am after the Palace defeat. He had just come back from a two-month hip injury.","https://www.irishexaminer.com/sport/soccer/arid-41952136.html","Irish Examiner / PA"],
+ ["18 Dec 2026, Pochettino","<q>The first player that came to my office was him... a very good conversation, private conversation.</q>","https://www.irishexaminer.com/sport/soccer/arid-41952136.html","Irish Examiner / PA"],
+ ["Same day","Pochettino said Monday was a day off, so no rules were broken, but: <q>we need to respect all the rules that we are creating if we want to perform like a team.</q>","https://www.irishexaminer.com/sport/soccer/arid-41952136.html","Irish Examiner / PA"]]},
+{id:"t5",tip:"Ask every fan the same question: flop or give him time. A clean yes or no is the clip.",n:"Gyökeres: flop?",q:"Gyökeres cost over £60m and has no Premier League goal this season. Flop, or give him time?",
+ f:["Should Arsenal buy a striker in January?","Who would you rather have up front: Gyökeres or Havertz?","Was selling Trossard and Martinelli a mistake?"],
+ g:"g6",gs:"Quick fire: red flag or green flag?",
+ r:[["12 Dec 2026","Gyökeres, signed for a reported £62m to £64m, has made two Premier League starts this season and not scored. He has three Champions League goals.","https://tribuna.com/en/news/2026-12-12-arteta-tells-gyokeres-to-ignore-criticism-as-arsenal-striker-faces-scrutiny/","Tribuna"],
+ ["18 Dec 2026, Arteta on January","<q>If we have that opportunity, we have to try to take it.</q>","https://hayters.com/arteta-on-sakas-return-odegaard-contract-talks-and-arsenals-january-plans/","Hayters"]]},
+{id:"t6",tip:"Read Mourinho's line out first, then ask the Arsenal fans.",n:"Arsenal bottlers?",q:"Six games without a win, then 4‑1. Are Arsenal going to throw the title away?",
+ f:["Mourinho says he knew how to exploit Arsenal's DNA. What did he mean?","No clean sheet since 7 November. Is the defence the problem?","Is Saka the one player Arsenal can't win without?"],
+ r:[["9 Dec 2026, Champions League","Real Madrid won 4‑2 at the Emirates, scoring four in the first half. Mourinho: <q>We knew how to exploit Arsenal's DNA.</q>","https://www.skysports.com/football/news/13622142/arsenal-2-4-real-madrid-jose-mourinho-says-his-team-exploited-arsenals-dna-as-jude-bellingham-praises-manager-masterclass","Sky Sports"],
+ ["13 Dec 2026, Arsenal 4‑1 Bournemouth","It ended a six-game run without a win, Arteta's longest. Ødegaard scored twice (his 50th Arsenal goal). Arsenal went six points clear.","https://theherald.co.za/sport/soccer/2026-12-14-phenomenal-odegaard-key-to-arsenal-revival-says-arteta/","AFP / The Herald"],
+ ["Team news, 18 Dec","Saka is still out with a quad injury. Arteta says he will be back in training <q>pretty soon</q>.","https://hayters.com/arteta-on-sakas-return-odegaard-contract-talks-and-arsenals-january-plans/","Hayters"]]},
+{id:"t7",tip:"Ask Arsenal fans for a mark out of 10 for his seven years.",n:"Seven years of Arteta",q:"Sunday is seven years to the day since Arteta took over. Legend, or should he have won more?",
+ f:["Is he the best Arsenal manager since Wenger, or better than Wenger?","What would it take for Arsenal fans to want him gone?","Would United fans swap Pochettino for Arteta tomorrow?"],
+ g:"g4",gs:"Who said it this week: Arteta or Pochettino?",
+ r:[["20 Dec 2019","Arteta was appointed Arsenal head coach.","https://www.aol.com/articles/arteta-saka-fitness-seven-years-145646000.html","BBC via AOL"],
+ ["2025/26","Arsenal won the Premier League with 85 points, seven clear of City. They lost the Champions League final to PSG on penalties.","https://www.premierleague.com/en/news/4668605","Premier League"],
+ ["18 Dec 2026, Arteta","<q>I have loved every minute of it. It's gone really fast... For sure, there's a lot more to do.</q>","https://www.aol.com/articles/arteta-saka-fitness-seven-years-145646000.html","BBC via AOL"]]},
+{id:"t8",tip:"United fans only. Ask who they blame, one name.",n:"United fans v the owners",q:"Should United fans keep protesting against Ratcliffe and the Glazers?",
+ f:["Fans blocked the team bus before Coventry. Did that go too far?","Only 24% of fans now back the new 100,000-seat stadium. Should it be scrapped?","Who is most to blame: the Glazers, Ratcliffe or the players?"],
+ g:"g3",gs:"Remember when it was Fergie against Wenger? Who said it?",
+ r:[["5 Dec 2026, before Coventry","Fans blocked the team bus at Carrington. Kick-off was 95 minutes late. ESPN reports one arrest and two police officers hurt.","https://www.espn.com/soccer/story/_/id/50691496/man-united-carrington-protest-coventry-premier-league","ESPN"],
+ ["15 Dec 2026, Supporters' Trust survey","Only 24% now back the £2bn new stadium, down from 47% in June. The Trust: <q>there has been a complete breakdown in trust between Manchester United fans and the club.</q>","https://www.goal.com/en/news/man-utd-fans-sir-jim-ratcliffe-new-stadium-support-collapses/blt01f6e08c6d4e5ca9","GOAL"]]},
+{id:"t9",tip:"Last one: the best prediction gets read back at full time.",n:"Full time",q:"Who's going home happy, and what changes after tonight?",
+ f:["Man of the match, and the worst player on the pitch.","Arsenal: title favourites still? United: bottom at Christmas?","One message to the other club's fans."]}
+];
+const G=[
+{id:"g1",n:"Whose is it: Arsenal or United?",how:"Read it out. The fan says Arsenal or United, no thinking time. Answer underneath.",
+ l:[["Champions of England last season","Arsenal (2025/26)"],["The record number of FA Cups, 14","Arsenal"],["Three European Cups","United (1968, 1999, 2008)"],["49 league games unbeaten","Arsenal (2003 to 2004)"],["The first English treble","United (1999)"],["20 league titles","United (Arsenal have 14)"],["A whole season unbeaten: won 26, drew 12","Arsenal (2003/04)"],["Lost a Champions League final on penalties this year","Arsenal (to PSG, May 2026)"],["Six League Cups","United (Arsenal have 2)"],["Won the first FA Cup final decided on penalties","Arsenal (2005, against United)"],["More wins in this fixture","United: 100 to 91, 55 draws (to Jan 2026)"],["Won at the Emirates last January","United, 3‑2"]]},
+{id:"g2",n:"Guess the score",how:"Read the clue. The fan guesses the score. Right score is the win; right winner is half.",
+ l:[["Old Trafford, Aug 2011. Rooney hat-trick.","United 8‑2 Arsenal"],["Old Trafford, Feb 2001. Yorke hat-trick in 22 minutes.","United 6‑1 Arsenal"],["Old Trafford, Sep 2003. The Battle of Old Trafford.","0‑0 (Van Nistelrooy hit the bar with a penalty)"],["Old Trafford, Oct 2004. The pizza game. Ended the 49.","United 2‑0 Arsenal"],["Highbury, Feb 2005. Keane and Vieira in the tunnel.","Arsenal 2‑4 United"],["Old Trafford, May 2002. Arsenal win the league there.","United 0‑1 Arsenal (Wiltord)"],["Emirates, May 2009. Champions League semi-final.","Arsenal 1‑3 United (4‑1 on aggregate)"],["Emirates, Jan 2023. Nketiah in the 90th minute.","Arsenal 3‑2 United"],["Old Trafford, Aug 2025. Calafiori header.","United 0‑1 Arsenal"],["Emirates, Jan 2026. Cunha in the 87th minute.","Arsenal 2‑3 United"]]},
+{id:"g3",n:"Who said it: Wenger or Ferguson?",how:"Read the quote word for word. The fan says Wenger or Fergie. Answer underneath.",
+ l:[["\"Everyone thinks they have the prettiest wife at home.\"","Wenger, 2002"],["\"He's a novice and should keep his opinions to Japanese football.\"","Ferguson about Wenger, 1997"],["\"We wanted tonight to be a shift of power, and to take the trophy back to Highbury.\"","Wenger, at Old Trafford, May 2002"],["\"I've got a 15-year-old boy from the Ivory Coast who speaks five languages!\"","Ferguson, about Wenger"],["\"I was surprised to see Ferguson on the pitch because you can only play eleven.\"","Wenger, 1997"],["\"It's a disgrace, but I don't expect Wenger to ever apologise, he's that type of person.\"","Ferguson, 2005, after the pizza game"],["\"Football, bloody hell.\"","Ferguson, 1999 (after beating Bayern)"],["\"In my time, we had a few arguments but I always did really respect the man.\"","Ferguson about Wenger, 2018"]]},
+{id:"g4",n:"Who said it this week: Arteta or Pochettino?",how:"All said in the last few days. The fan says Arteta or Pochettino.",
+ l:[["\"I have loved every minute of it. It's gone really fast.\"","Arteta, on seven years at Arsenal"],["\"United is still more attractive than 90% of the clubs in the world.\"","Pochettino"],["\"If I know I'm not going to be part of the decision, what am I doing here?\"","Pochettino, on transfers"],["\"Because of the history of that football club.\"","Arteta, on why United won't go down"],["\"We need to swallow that frustration.\"","Pochettino"],["\"If we have that opportunity, we have to try to take it.\"","Arteta, on January"]]},
+{id:"g5",n:"One word",how:"Say a name. The fan answers with one word only. A second word, or a long pause, is a fail.",
+ l:["Arteta","Pochettino","Ratcliffe","The Glazers","Gyökeres","Rashford","Declan Rice","Bruno Fernandes","Ødegaard","Mourinho","Fergie","Wenger"]},
+{id:"g6",n:"Red flag or green flag",how:"Read it out. The fan says red flag or green flag, then one reason.",
+ l:["Your £60m striker has no league goal by Christmas.","Your manager says the squad is good enough to stay up.","Your star is out at 3.30am after a defeat.","Your owners want a £2bn, 100,000-seat stadium.","No clean sheet since 7 November.","Your manager says you don't need to spend big in January.","Same manager for seven years.","Selling Trossard and Martinelli in one summer.","Fans blocking the team bus.","Six points clear at the top at Christmas."]},
+{id:"g7",n:"Invincibles v Treble 99",how:"Arsenal 2003/04 against United 1998/99. Pick one per position. Count at the end: more Arsenal or more United?",
+ l:["Lehmann or Schmeichel","Lauren or Gary Neville","Sol Campbell or Stam","Kolo Touré or Johnsen","Ashley Cole or Irwin","Vieira or Keane","Gilberto or Scholes","Ljungberg or Beckham","Pires or Giggs","Bergkamp or Yorke","Henry or Andy Cole"],x:"Bonus: Wenger or Ferguson."},
+{id:"g8",n:"Played for both? True or false",how:"Say the name. The fan says if he played for both Arsenal and United. Answer underneath.",
+ l:[["Robin van Persie","True: Arsenal, then United in 2012"],["Alexis Sánchez","True: swapped for Mkhitaryan in 2018"],["Henrikh Mkhitaryan","True: United, then Arsenal"],["Ole Gunnar Solskjær","False: never played for Arsenal"],["Danny Welbeck","True: United, then Arsenal in 2014"],["David Platt","False: on United's books, never played a senior game"],["Mikaël Silvestre","True: United, then Arsenal in 2008"],["Andy Cole","True: one league game for Arsenal, then United"],["Ayden Heaven","True: Arsenal youth, United since 2025"],["George Graham","True: played for both, later managed Arsenal"]]}
+];
+const by=Object.fromEntries([...T,...G].map(o=>[o.id,o]));
+let st={};try{st=JSON.parse(localStorage.getItem("badge-emi")||"{}")}catch(e){}
+st.done=st.done||{};st.x=st.x||{};
+const save=()=>{try{localStorage.setItem("badge-emi",JSON.stringify(st))}catch(e){}};
+const main=document.getElementById("main");
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sent=h=>'<span class="ln">'+h.split(/(<q>.*?<\/q>)/).map((t,i)=>i%2?t:t.replace(/([.!?]) (?=[A-Z<])/g,'$1</span><span class="ln">')).join("")+'</span>';
+const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
+let from=null,tm=null;
+const tab=t=>["topics","games","facts"].forEach(k=>document.getElementById("tb-"+k).classList.toggle("on",k===t));
+function topics(){tab("topics");
+ main.innerHTML='<h2 class="sec">Topics</h2><div class="tiles">'+
+ T.map((o,i)=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+(i+1)+'. '+e(o.n)+'</b><span>'+ln(o.q)+'</span></a>').join("")+'</div>'}
+function games(){tab("games");
+ main.innerHTML='<h2 class="sec">Games</h2><div class="tiles">'+G.map(o=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
+function facts(){tab("facts");
+ const F=[["Kick-off","Sun 20 Dec, 4.30pm, Emirates Stadium (Sky Sports)"],["Table (14 Dec)","Arsenal 1st, 34 pts · City 2nd, 28 · Brighton 3rd, 27 · Liverpool 4th, 26"],["Bottom (14 Dec)","Sunderland 17th, 13 · Ipswich 18th, 12 · United 19th, 11 · Palace 20th, 11 (on goal difference)"],["Arsenal manager","Mikel Arteta, since 20 Dec 2019 (seven years on Sunday)"],["United manager","Mauricio Pochettino, since Nov 2026 (Carrick sacked)"],["Last meeting","Arsenal 2-3 United, 25 Jan 2026 (Cunha 87')"],["Last results","Arsenal 4-1 Bournemouth · Palace 2-1 United (both 13 Dec)"],["Arsenal team news","Saka out (quad). Zubimendi back in training, may make the squad"],["United team news","Out: Šeško, Yoro, Ugarte. Doubts: Cunha, De Ligt, Martínez. Heaven fit"],["Head to head","246 games: United 100 wins, Arsenal 91, 55 draws (to Jan 2026)"],["Honours","League: United 20, Arsenal 14 · FA Cup: Arsenal 14, United 13 · European Cup: United 3, Arsenal 0"],["Return game","Old Trafford, 27 Feb 2027"]];
+ main.innerHTML='<h2 class="sec">Quick facts</h2><div class="box"><table class="facts">'+F.map(r=>'<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>').join("")+'</table></div><p class="note">Checked 18 Dec 2026. Saturday\'s games can change the table: check it on the day, and the line-ups an hour before kick-off. Team news: <a href="https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-man-utd-prediction-team-news-lineups_611440.html">Sports Mole preview</a>.</p>'}
+function topic(o){tab("topics");const i=T.indexOf(o),nx=T[i+1];
+ main.innerHTML='<div class="kicker">Topic '+(i+1)+' of '+T.length+'</div><div class="big">'+e(o.q)+'</div>'+
+ '<div class="grid"><div class="box"><h3>Follow-ups</h3><ul>'+o.f.map(x=>'<li>'+e(x)+'</li>').join("")+'</ul></div>'+(o.tip?'<div class="box tip"><h3>Tip</h3><p>'+ln(o.tip)+'</p></div>':'')+'</div>'+
+ '<div class="next">'+(o.g?'<a class="btn red" href="#'+o.g+'" data-from="'+o.id+'">Game: '+e(by[o.g].n)+'</a>':'')+(nx?'<a class="btn" data-rep href="#'+nx.id+'">Next: '+e(nx.n)+'</a>':'')+
+ '<button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'+
+ (o.g?'<p class="note">Into the game: <span class="say">"'+e(o.gs)+'"</span></p>':'')+
+ (o.r||o.five?'<div class="refs" id="context"><h3>Context</h3>'+(o.five?'<div class="ctx"><div class="when">The five decisions</div><ol>'+o.five.map(x=>'<li>'+e(x)+'</li>').join("")+'</ol></div>':'')+(o.r||[]).map(r=>'<div class="ctx"><div class="when">'+e(r[0])+'</div>'+sent(r[1])+'<a class="src" href="'+r[2]+'">Source: '+e(r[3])+'</a></div>').join("")+'</div>':'')}
+function game(o){tab("games");const back=from&&by[from]?from:null;
+ const li=o.l.map((x,k)=>{const t=Array.isArray(x)?e(x[0])+'<small>'+e(x[1])+'</small>':e(x);return '<li data-k="'+o.id+k+'" class="'+(st.x[o.id+k]?"x":"")+'"><i>'+(k+1)+'</i><span>'+t+'</span></li>'}).join("");
+ main.innerHTML='<div class="kicker">Game</div><div class="big">'+e(o.n)+'</div><div class="box" style="margin-bottom:12px"><p>'+ln(o.how)+'</p></div>'+
+ (o.timer?'<div class="timer"><b id="tv">10</b><button class="btn red" id="tgo">Start 10s</button></div>':'')+
+ '<ol class="pairs">'+li+'</ol><p class="note"><span class="ln">Tap an item once it\'s played.</span><span class="ln">Swipe left or right for the next or previous game.</span></p>'+(o.x?'<div class="box"><p>'+ln(o.x)+'</p></div>':'')+
+ '<div class="next">'+(back?'<a class="btn red" data-rep href="#'+back+'">Back to: '+e(by[back].n)+'</a>':'')+'<a class="btn" href="#topics">All topics</a><button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'}
+function route(){clearInterval(tm);const h=location.hash.slice(1),o=by[h];
+ if(o&&o.id[0]==="t")topic(o);else if(o)game(o);else if(h==="games")games();else if(h==="facts")facts();else topics();window.scrollTo(0,0)}
+main.addEventListener("click",ev=>{
+ const a=ev.target.closest("[data-from]");if(a)from=a.dataset.from;
+ const rp=ev.target.closest("a[data-rep]");if(rp){ev.preventDefault();location.replace(rp.getAttribute("href"));return}
+ const d=ev.target.closest("[data-done]");if(d){st.done[d.dataset.done]=!st.done[d.dataset.done];save();route();return}
+ const li=ev.target.closest("li[data-k]");if(li){st.x[li.dataset.k]=!st.x[li.dataset.k];li.classList.toggle("x");save()}
+ if(ev.target.id==="tgo"){clearInterval(tm);let t=10;const tv=document.getElementById("tv");tv.textContent=t;tm=setInterval(()=>{t--;tv.textContent=t>0?t:"TIME";if(t<=0)clearInterval(tm)},1000)}
+});
+let sx=null,sy=null;
+main.addEventListener("touchstart",ev=>{const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener("touchend",ev=>{if(sx===null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;const o=by[location.hash.slice(1)];if(!o)return;
+ const L=o.id[0]==="t"?T:G,i=L.indexOf(o),j=i+(dx<0?1:-1);if(j>=0&&j<L.length)location.replace("#"+L[j].id)},{passive:true});
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>
