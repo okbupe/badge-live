@@ -11,14 +11,14 @@ const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span>
 const tab=t=>["games","trivia","tips"].forEach(k=>{const el=document.getElementById("tb-"+k);if(el)el.classList.toggle("on",k===t)});
 let S=null,tm=null;
 function games(){tab("games");const GG=G.filter(o=>o.tab!=="trivia"),gold=GG.filter(o=>o.gold),rest=GG.filter(o=>!o.gold);
- const tile=(o,i)=>'<a href="#'+o.id+'">'+(o.gold?'<small class="gnum">New game '+(i+1)+'</small>':'')+'<b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>';
- main.innerHTML=(gold.length?'<h2 class="sec">New games</h2><div class="tiles gold">'+gold.map(tile).join("")+'</div>':'')+'<h2 class="sec">'+(gold.length?'More games':'Games')+'</h2><div class="tiles">'+rest.map(o=>tile(o)).join("")+'</div>'}
+ const tile=(o,i)=>'<a href="#'+o.id+'">'+(o.gold?'<small class="gnum">'+(o.goldTag?e(o.goldTag):'New game '+(i+1))+'</small>':'')+'<b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>';
+ main.innerHTML=(gold.length?'<h2 class="sec">'+(gold[0].goldTag?'Games':'New games')+'</h2><div class="tiles gold">'+gold.map(tile).join("")+'</div>':'')+(gold.length&&gold[0].goldTag?'<div class="tiles" style="margin-top:10px">':'<h2 class="sec">'+(gold.length?'More games':'Games')+'</h2><div class="tiles">')+rest.map(o=>tile(o)).join("")+'</div>'}
 function trivia(){tab("trivia");const TQ=G.filter(o=>o.tab==="trivia");main.innerHTML='<h2 class="sec">Trivia</h2><div class="tiles">'+TQ.map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
 function tips(){tab("tips");main.innerHTML='<h2 class="sec">Tips</h2><div class="box"><ul>'+TIPS.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul></div>'}
 function start(o,setName){clearInterval(tm);const names=Object.keys(o.sets);setName=setName||names[0];
  S={o,set:setName,items:o.sets[setName],i:0,picks:[],score:0,step:0,used:{},slots:{},shown:false,t:(o.secs||60),running:false,count:0};draw()}
-function draw(){const {o}=S;tab("games");const sets=Object.keys(o.sets);
- main.innerHTML='<div class="play" id="play"><div class="ph"><a class="btn" href="#" style="min-height:40px;font-size:18px">Games</a><div class="kicker">'+e(o.k||o.n)+'</div><button class="btn" id="reset" style="min-height:40px;font-size:18px">Restart</button></div>'+
+function draw(){const {o}=S,tr=o.plain;tab(tr?"trivia":"games");const sets=Object.keys(o.sets);
+ main.innerHTML='<div class="play" id="play"><div class="ph"><a class="btn" href="#'+(tr?"trivia":"")+'" style="min-height:40px;font-size:18px">'+(tr?"All sets":"Games")+'</a><div class="kicker">'+e(o.k||o.n)+'</div><button class="btn" id="reset" style="min-height:40px;font-size:18px">Restart</button></div>'+
  (sets.length>1?'<div class="sets">'+sets.map(s=>'<button data-set="'+e(s)+'" class="'+(s===S.set?"on":"")+'">'+e(s)+'</button>').join("")+'</div>':'')+
  '<div class="how">'+e(o.how)+'</div><div class="stage" id="stage">'+body()+'</div><div class="foot"><button class="btn" id="prev">Back</button><span class="score" id="sc">'+counter()+'</span><button class="btn red" id="next">Next</button></div></div>'}
 function counter(){if(S.o.type==="sixty")return S.count+" named";const n=S.items.length;return S.i<n?(S.i+1)+" / "+n:"Done"}
@@ -44,7 +44,8 @@ function body(){const {o}=S,it=S.items[S.i];
   h+='<div class="nums">'+rng(n).map(k=>S.slots[k]!==undefined?'<button class="used" disabled>'+k+'<br>'+e(S.items[S.slots[k]])+'</button>':'<button data-num="'+k+'" '+(done()?"disabled":"")+'>'+k+'</button>').join("")+'</div>';return h}
  if(o.type==="silent"){if(done()){const hit=S.picks.map((p,k)=>p?S.items[k]:null).filter(Boolean);return H("He spoke at","44px")+'<ul class="list">'+(hit.length?hit.map(c=>'<li>'+e(c)+'</li>').join(""):'<li>'+e(o.none||"Nobody. Arsenal are the biggest, apparently.")+'</li>')+'</ul>'}
   const on=S.picks[S.i]===1;return '<button class="pk '+(on?"on":"")+'" data-sil="1"><span class="hero">'+e(it)+'</span></button><div class="sub">'+(on?"He spoke! Ask him why.":(o.tap||"Tap the club if he speaks. Swipe for the next one."))+'</div>'}
- if(o.type==="qa"){if(done()){const v=o.verdict?o.verdict(S.score,S.items.length):"";return H(S.score+' / '+S.items.length)+(v?H(v,"40px"):'')}
+ if(o.type==="qa"&&o.plain){if(done())return H(o.n+" done","44px")+(o.nextSet?'<a class="btn red" href="#'+o.nextSet+'">Next set</a>':"");return H(it[0],"clamp(30px,8vw,54px)")+'<div class="sub">Answer, for you</div><div class="ans">'+e(it[1])+'</div>'}
+ if(o.type==="qa"){if(done()){const v=typeof o.verdict==="function"?o.verdict(S.score,S.items.length):"";return H(S.score+' / '+S.items.length)+(v?H(v,"40px"):'')}
   return H(it[0],"clamp(30px,8vw,54px)")+(S.shown?'<div class="ans">'+e(it[1])+'</div>':'<div class="sub">Answer, for you: '+e(it[1])+'</div><div class="choices two"><button class="ok" data-qa="1">Right</button><button class="red" data-qa="0">Wrong</button></div>')}
  if(o.type==="ask"){if(done())return H("Done");return (o.pre?'<div class="sub">'+e(o.pre)+'</div>':'')+H(it,"clamp(34px,9vw,64px)")}
  if(o.type==="sixty"){const ans=Array.isArray(o.answers)?o.answers:((o.answers||{})[S.set]||[]);
