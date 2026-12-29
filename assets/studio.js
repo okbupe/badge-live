@@ -13,7 +13,9 @@ let S=null,tm=null;
 function games(){tab("games");const GG=G.filter(o=>o.tab!=="trivia"),gold=GG.filter(o=>o.gold),rest=GG.filter(o=>!o.gold);
  const tile=(o,i)=>'<a href="#'+o.id+'">'+(o.gold?'<small class="gnum">'+(o.goldTag?e(o.goldTag):'New game '+(i+1))+'</small>':'')+'<b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>';
  main.innerHTML=(gold.length?'<h2 class="sec">'+(gold[0].goldTag?'Games':'New games')+'</h2><div class="tiles gold">'+gold.map(tile).join("")+'</div>':'')+(gold.length&&gold[0].goldTag?'<div class="tiles" style="margin-top:10px">':'<h2 class="sec">'+(gold.length?'More games':'Games')+'</h2><div class="tiles">')+rest.map(o=>tile(o)).join("")+'</div>'}
-function trivia(){tab("trivia");const TQ=G.filter(o=>o.tab==="trivia");main.innerHTML='<h2 class="sec">Trivia</h2><div class="tiles">'+TQ.map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
+function trivia(){tab("trivia");const TQ=G.filter(o=>o.tab==="trivia");
+ if(TQ.length&&TQ[0].grp){main.innerHTML=[...new Set(TQ.map(o=>o.grp))].map(g=>'<h2 class="sec">'+e(g)+'</h2><div class="tiles">'+TQ.filter(o=>o.grp===g).map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+o.sets.Card.length+' questions</span></a>').join("")+'</div>').join("");return}
+ main.innerHTML='<h2 class="sec">Trivia</h2><div class="tiles">'+TQ.map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
 function tips(){tab("tips");main.innerHTML='<h2 class="sec">Tips</h2><div class="box"><ul>'+TIPS.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul></div>'}
 function start(o,setName){clearInterval(tm);const names=Object.keys(o.sets);setName=setName||names[0];
  S={o,set:setName,items:o.sets[setName],i:0,picks:[],score:0,step:0,used:{},slots:{},shown:false,t:(o.secs||60),running:false,count:0};draw()}
