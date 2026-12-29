@@ -9,12 +9,13 @@ const main=document.getElementById("main");
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
 const tab=t=>["games","trivia","tips"].forEach(k=>{const el=document.getElementById("tb-"+k);if(el)el.classList.toggle("on",k===t)});
-let S=null,tm=null;
+let S=null,tm=null,TG=null;
 function games(){tab("games");const GG=G.filter(o=>o.tab!=="trivia"),gold=GG.filter(o=>o.gold),rest=GG.filter(o=>!o.gold);
  const tile=(o,i)=>'<a href="#'+o.id+'">'+(o.gold?'<small class="gnum">'+(o.goldTag?e(o.goldTag):'New game '+(i+1))+'</small>':'')+'<b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>';
  main.innerHTML=(gold.length?'<h2 class="sec">'+(gold[0].goldTag?'Games':'New games')+'</h2><div class="tiles gold">'+gold.map(tile).join("")+'</div>':'')+(gold.length&&gold[0].goldTag?'<div class="tiles" style="margin-top:10px">':'<h2 class="sec">'+(gold.length?'More games':'Games')+'</h2><div class="tiles">')+rest.map(o=>tile(o)).join("")+'</div>'}
 function trivia(){tab("trivia");const TQ=G.filter(o=>o.tab==="trivia");
- if(TQ.length&&TQ[0].grp){main.innerHTML=[...new Set(TQ.map(o=>o.grp))].map(g=>'<h2 class="sec">'+e(g)+'</h2><div class="tiles">'+TQ.filter(o=>o.grp===g).map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+o.sets.Card.length+' questions</span></a>').join("")+'</div>').join("");return}
+ if(TQ.length&&TQ[0].grp){const gs=[...new Set(TQ.map(o=>o.grp))];if(!gs.includes(TG))TG=gs[0];
+  main.innerHTML='<div class="choices two clubs">'+gs.map(g=>'<button data-grp="'+e(g)+'" class="'+(g===TG?"on":"")+'">'+e(g)+'</button>').join("")+'</div><div class="tiles">'+TQ.filter(o=>o.grp===TG).map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>10 questions: easy, medium, hard</span></a>').join("")+'</div>';return}
  main.innerHTML='<h2 class="sec">Trivia</h2><div class="tiles">'+TQ.map(o=>'<a href="#'+o.id+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
 function tips(){tab("tips");main.innerHTML='<h2 class="sec">Tips</h2><div class="box"><ul>'+TIPS.map(t=>'<li>'+e(t)+'</li>').join("")+'</ul></div>'}
 function start(o,setName){clearInterval(tm);const names=Object.keys(o.sets);setName=setName||names[0];
@@ -46,7 +47,7 @@ function body(){const {o}=S,it=S.items[S.i];
   h+='<div class="nums">'+rng(n).map(k=>S.slots[k]!==undefined?'<button class="used" disabled>'+k+'<br>'+e(S.items[S.slots[k]])+'</button>':'<button data-num="'+k+'" '+(done()?"disabled":"")+'>'+k+'</button>').join("")+'</div>';return h}
  if(o.type==="silent"){if(done()){const hit=S.picks.map((p,k)=>p?S.items[k]:null).filter(Boolean);return H("He spoke at","44px")+'<ul class="list">'+(hit.length?hit.map(c=>'<li>'+e(c)+'</li>').join(""):'<li>'+e(o.none||"Nobody. Arsenal are the biggest, apparently.")+'</li>')+'</ul>'}
   const on=S.picks[S.i]===1;return '<button class="pk '+(on?"on":"")+'" data-sil="1"><span class="hero">'+e(it)+'</span></button><div class="sub">'+(on?"He spoke! Ask him why.":(o.tap||"Tap the club if he speaks. Swipe for the next one."))+'</div>'}
- if(o.type==="qa"&&o.plain){if(done())return H(o.n+" done","44px")+(o.nextSet?'<a class="btn red" href="#'+o.nextSet+'">Next set</a>':"");return H(it[0],"clamp(30px,8vw,54px)")+'<div class="sub">Answer, for you</div><div class="ans">'+e(it[1])+'</div>'}
+ if(o.type==="qa"&&o.plain){TG=o.grp||TG;if(done())return H(o.n+" done","44px")+(o.nextSet?'<a class="btn red" href="#'+o.nextSet+'">Next set</a>':"");return (it[2]?'<div class="lvl '+e(it[2]).toLowerCase()+'">'+e(it[2])+'</div>':"")+H(it[0],"clamp(30px,8vw,54px)")+'<div class="sub">Answer, for you</div><div class="ans">'+e(it[1])+'</div>'}
  if(o.type==="qa"){if(done()){const v=typeof o.verdict==="function"?o.verdict(S.score,S.items.length):"";return H(S.score+' / '+S.items.length)+(v?H(v,"40px"):'')}
   return H(it[0],"clamp(30px,8vw,54px)")+(S.shown?'<div class="ans">'+e(it[1])+'</div>':'<div class="sub">Answer, for you: '+e(it[1])+'</div><div class="choices two"><button class="ok" data-qa="1">Right</button><button class="red" data-qa="0">Wrong</button></div>')}
  if(o.type==="ask"){if(done())return H("Done");return (o.pre?'<div class="sub">'+e(o.pre)+'</div>':'')+H(it,"clamp(34px,9vw,64px)")}
@@ -61,7 +62,7 @@ function go(d){if(S.o.type==="sixty")return;const n=S.items.length;
  else if(S.i>0){S.i--;S.shown=false;S.step=0;if(S.o.type==="rank"){for(const k in S.slots)if(S.slots[k]>=S.i)delete S.slots[k]}}
  refresh()}
 function refresh(){const st=document.getElementById("stage");if(!st)return;st.innerHTML=body();document.getElementById("sc").textContent=counter()}
-main.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!S)return;const it=S.items[S.i];
+main.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b&&b.dataset.grp){TG=b.dataset.grp;trivia();return}if(!b||!S)return;const it=S.items[S.i];
  if(b.dataset.set!==undefined){start(S.o,b.dataset.set);return}
  if(b.id==="reset"){start(S.o,S.set);return}
  if(b.id==="next"){go(1);return} if(b.id==="prev"){go(-1);return}
