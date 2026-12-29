@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Badge Sports | Spurs v Brighton</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header>
+ <div class="top">
+  <img src="../assets/crest.png" alt="The Badge Sports">
+  <h1>Spurs v Brighton<small>Tottenham Hotspur Stadium · Tue 29 Dec · 7.30pm</small></h1>
+ </div>
+ <nav class="tabs"><a href="#topics" id="tb-topics">Topics</a><a href="#games" id="tb-games">Games</a><a href="#facts" id="tb-facts">Facts</a></nav>
+</header>
+<main id="main"></main>
+<footer>The Badge Sports · facts checked 29 Dec 2026 · never say a fan's name or where they're from on camera</footer>
+<script>
+{
+const T=[
+{id:"t1",tip:"Get a score from everyone first. Write them down and read them back at full time.",n:"Brighton for the title?",q:"Brighton are third, five points off Arsenal. Can they actually win the league?",
+ f:["If a big six club had Brighton's numbers, would we call them favourites?","Who finishes higher in May: Brighton, City or Liverpool?","What breaks first: the squad or the belief?"],
+ g:"g1",gs:"Let's see if you know these two clubs: Spurs or Brighton, whose is it?",
+ r:[["Table, before tonight","Arsenal lead City by four points. City have 34 and Brighton 33, all from 17 games. A win puts Brighton second, at least until City play.","https://www.footballwebpages.co.uk/premier-league/league-table","Football Web Pages"],
+ ["28 Dec 2026","Brighton have the most goals in the league (36) and the fewest conceded (11). Spurs have scored 18.","https://www.aol.co.uk/articles/zerbi-identifies-one-tottenham-player-144654000.html","Football London via AOL"],
+ ["This season","Brighton beat Arsenal 3-0 at home and won 1-0 at Man City. Their best ever finish is 6th.","https://en.wikipedia.org/wiki/2026%E2%80%9327_Brighton_%26_Hove_Albion_F.C._season","Brighton season page"],
+ ["8 Nov 2026, Pascal Groß","<q>No. We are not in a title race.</q> That was after ten games.","https://www.flashscore.com/news/gross-says-brighton-aren-t-in-the-title-fight-but-hurzeler-happy-for-fans-to-dream/E5abwAX0/","Reuters via Flashscore"]]},
+{id:"t2",tip:"Ask who remembers the last one before you give the answer. It was against Brighton.",n:"No penalty in 583 days",q:"Spurs haven't had a league penalty since May 2025. Bad luck, or are referees against them?",
+ f:["De Zerbi says the Udogie one at Liverpool was a clear penalty. Was it?","Which club gets the softest penalties?","If Spurs get one tonight, who should take it?"],
+ r:[["25 May 2025, Spurs 1-4 Brighton","Solanke scored Spurs' last league penalty. Tonight is 583 days later, at the same ground, against the same team.","https://en.wikipedia.org/wiki/2024%E2%80%9325_Tottenham_Hotspur_F.C._season","Spurs 2024/25 season page"],
+ ["23 Dec 2026, BBC","Spurs had gone 577 days without a league penalty. They haven't had one away from home since 13 May 2023.","https://www.bbc.co.uk/sport/football/teams/tottenham-hotspur","BBC Sport"],
+ ["De Zerbi on the Udogie shout at Liverpool","<q>For me, it was a clear penalty.</q>","https://www.bbc.co.uk/sport/football/teams/tottenham-hotspur","BBC Sport"],
+ ["Tonight's referee","Jarred Gillett. He did Leeds 1-1 Spurs in May, when De Zerbi said: <q>the referee was not calm today.</q>","https://www.spurs-web.com/spurs-news/micky-van-de-ven-may-not-enjoy-the-referee-choice-for-tottenham-vs-brighton/","Spurs Web"]]},
+{id:"t3",tip:"One name each, no 'both'. Hürzeler refused to answer this one yesterday.",n:"Vušković or Van Hecke?",q:"Spurs sold Vušković to Brighton and bought Van Hecke from them. Who got the better deal?",
+ f:["Spurs sold him before he played one competitive game. Will they regret it?","Who would you rather have for the next ten years?","Should he celebrate if he scores tonight?"],
+ g:"g6",gs:"Let's do the whole team: one Spurs player or one Brighton player in every position.",
+ r:[["June and July 2026","Van Hecke to Spurs for £52m. Vušković to Brighton for £46m, Brighton's record signing.","https://www.bbc.co.uk/sport/football/teams/brighton-and-hove-albion","BBC Sport"],
+ ["Deal terms","Spurs also kept a 20% sell-on clause and matching rights on Vušković.","https://www.skysports.com/football/news/13559569/luka-vuskovic-transfer-news-tottenham-defender-set-to-join-brighton-after-improved-bid-accepted","Sky Sports"],
+ ["28 Dec 2026, Hürzeler on Vušković","<q>It's just an unbelievable joy to work with him.</q> On who is better: <q>Others should judge that.</q>","https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-spurs-press-conference","Brighton"]]},
+{id:"t4",tip:"Read De Zerbi's line word for word, then ask.",n:"Marmoush called out",q:"De Zerbi dropped Marmoush and said what he's doing is 'not enough'. Good management, or wrong to say it in public?",
+ f:["Would that make you play better or worse?","Is he a flop already?","Spurs have to buy him if they stay up. Mistake?"],
+ g:"g4",gs:"One word only: I say a name, you say one word.",
+ r:[["26 Dec 2026, De Zerbi","<q>But what he's doing so far is not enough. But not for me, for Tottenham, for the level of Tottenham.</q>","https://hayters.com/what-hes-doing-is-not-enough-de-zerbi-demands-more-from-marmoush-after-leaving-him-out-of-win-against-bournemouth/","Hayters"],
+ ["28 Dec 2026, De Zerbi","<q>I love Omar and I suffer for this situation.</q> Marmoush is back in the squad tonight.","https://www.aol.co.uk/articles/zerbi-identifies-one-tottenham-player-144654000.html","Football London via AOL"],
+ ["His season","One goal and one assist in 17 games. The loan from City becomes a reported €60m transfer if Spurs stay up.","https://www.goal.com/en-za/news/not-good-enough-yet-tottenham-boss-roberto-de-zerbi-criticises-omar-marmoush-after-leaving-him-out-of-squad-for-bournemouth-game/blt03a00352be57881d","GOAL"]]},
+{id:"t5",tip:"Get a yes or no on De Zerbi before anyone explains.",n:"£300m and 11th",q:"Spurs spent over £300m in the summer and they're 11th. Is De Zerbi doing a good job?",
+ f:["They were bottom after five games. Is 11th a recovery or a failure?","He kept them up in May. How much time does that buy him?","Where do Spurs have to finish for this season to be a success?"],
+ r:[["Summer 2026","Spurs spent more than £300m on new players, then sat bottom after five games.","https://www.teamtalk.com/tottenham-hotspur/dejan-kulusevski-tottenham-january-transfer-latest","TEAMtalk"],
+ ["Table, before tonight","Spurs are 11th on 23 points. They finished 17th in each of the last two seasons.","https://www.footballwebpages.co.uk/premier-league/league-table","Football Web Pages"],
+ ["12 Sep 2026, De Zerbi","<q>Seriously, I don't feel pressure.</q>","https://sports.yahoo.com/articles/zerbi-insists-not-under-pressure-105000472.html","Football Italia via Yahoo"],
+ ["26 Dec 2026, De Zerbi","<q>We can do much, much, much better.</q>","https://hayters.com/what-hes-doing-is-not-enough-de-zerbi-demands-more-from-marmoush-after-leaving-him-out-of-win-against-bournemouth/","Hayters"]]},
+{id:"t6",tip:"Someone will say 'history'. Ask them what history has won lately.",n:"Bigger job: Spurs or Brighton?",q:"Right now, would you rather manage Spurs or Brighton?",
+ f:["De Zerbi left Brighton and ended up at Spurs. Step up or step down?","Which club is run better?","Are Spurs still a big six club?"],
+ g:"g3",gs:"Both managers have been talking. Who said it: De Zerbi or Hürzeler?",
+ r:[["May 2024","De Zerbi left Brighton by mutual agreement. He had been unhappy with their transfer business.","https://en.wikipedia.org/wiki/Roberto_De_Zerbi","De Zerbi's career page"],
+ ["Since then","Hürzeler has finished 8th twice and is now 3rd.","https://www.theargus.co.uk/sport/26849035.bart-verbruggen-says-de-zerbi-taught-much-albion/","The Argus"],
+ ["For Spurs","They won the Europa League in May 2025, 1-0 against Man United.","https://en.wikipedia.org/wiki/2025_UEFA_Europa_League_final","2025 final page"],
+ ["For Brighton","They have never won a major trophy.","https://www.the42.ie/premier-league-wrap-brighton-move-second-7269343-Dec2026/","The 42"],
+ ["28 Dec 2026, Hürzeler","He called Spurs <q>a big club</q> with <q>one of the best squads in the league.</q>","https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-spurs-press-conference","Brighton"]]},
+{id:"t7",tip:"Read the stat out slowly and let them react to it.",n:"Who have Spurs beaten?",q:"Before Boxing Day, every Spurs league win was against a promoted team or ten men. Are they any good?",
+ f:["Does a 2-0 win at Chelsea count less because of a red card?","Is Brighton the best team to come here this season?","Will Spurs finish in the top half?"],
+ r:[["Before 26 Dec 2026, BBC","Spurs' first five league wins: two against promoted sides, three against teams with ten men.","https://www.bbc.co.uk/sport/football/teams/tottenham-hotspur","BBC Sport"],
+ ["26 Dec 2026","The sixth was Spurs 1-0 Bournemouth. Maddison scored early. Bournemouth hadn't won in six before that.","https://www.bbc.co.uk/sport/football/teams/tottenham-hotspur","BBC Sport"],
+ ["At home","Spurs' last home league defeat was 19 September, 3-2 to Villa. They are six home league games unbeaten since.","https://en.wikipedia.org/wiki/2026%E2%80%9327_Tottenham_Hotspur_F.C._season","Spurs season page"]]},
+{id:"t8",tip:"Ask it as a straight swap: would you sell a player to a team in the relegation fight?",n:"Gallagher to United?",q:"Man United are linked with Conor Gallagher in January. Should Spurs sell?",
+ f:["Would Gallagher start for United?","De Zerbi says he's keeping him. Do you believe him?","Who else should Spurs get rid of in January?"],
+ r:[["28 Dec 2026, reported","Spurs reporter Paul O'Keefe says Pochettino <q>wants to take him to United.</q> It's a report, not a bid.","https://www.football365.com/news/man-utd-move-spurs-star-blocked-de-zerbi-three-other-january-transfers-ruled-out","Football365"],
+ ["28 Dec 2026, De Zerbi","Asked about Gallagher, Bergvall and Gray leaving: <q>I'm confident to keep them.</q>","https://www.aol.co.uk/articles/zerbi-identifies-one-tottenham-player-144654000.html","Football London via AOL"],
+ ["His season","Signed for £35m in January 2026. He has started 5 of 17 league games.","https://www.sportsmole.co.uk/football/spurs/transfer-talk/news/de-zerbi-insists-spurs-sidelined-stars-have-a-future-despite-january-noise_611990.html","Sports Mole"]]},
+{id:"t10",tip:"Straight choice, one name. Then ask what he'd cost.",n:"Bonus: Verbruggen to Spurs?",q:"Spurs are linked with Brighton's keeper. Would he leave third place for eleventh?",
+ f:["Kinsky or Verbruggen: who's better?","Should Brighton ever sell to Spurs again?","Is Verbruggen the best keeper in the league this season?"],
+ r:[["15 Dec 2026, reported","TEAMtalk says Verbruggen is a leading target for next summer. It's a rumour, not a bid.","https://www.yardbarker.com/soccer/articles/de_zerbi_considers_ambitious_move_to_sign_former_player_he_knows_very_well_for_tottenham/s1_15953_44717597","Yardbarker"],
+ ["Verbruggen on De Zerbi, this week","<q>I can never thank him enough for what he told me.</q>","https://www.theargus.co.uk/sport/26849035.bart-verbruggen-says-de-zerbi-taught-much-albion/","The Argus"],
+ ["28 Dec 2026, De Zerbi on Kinsky","Seven clean sheets, but: <q>I think he can do much better than he is doing so far.</q>","https://www.aol.co.uk/articles/zerbi-identifies-one-tottenham-player-144654000.html","Football London via AOL"]]},
+{id:"t11",tip:"Check the line-up first. If Maddison is on the bench, open with that.",n:"Bonus: one-man team?",q:"Are Spurs a one-man team without Maddison?",
+ f:["Should he start tonight, three days after Bournemouth?","Solanke hasn't scored in five or six games. Drop him?","Who is Spurs' second best player?"],
+ r:[["26 Dec 2026","Maddison is Spurs' top scorer with five goals. He scored in each of the last two games.","https://hayters.com/what-hes-doing-is-not-enough-de-zerbi-demands-more-from-marmoush-after-leaving-him-out-of-win-against-bournemouth/","Hayters"],
+ ["28 Dec 2026, De Zerbi","On Maddison playing every game: <q>Maybe it's enough also one part of the game.</q>","https://www.aol.co.uk/articles/zerbi-identifies-one-tottenham-player-144654000.html","Football London via AOL"]]},
+{id:"t12",tip:"Everyone picks one club. No sitting on the fence.",n:"Bonus: Brighton always sell",q:"Brighton sold Baleba, Van Hecke and Welbeck in the summer and got better. How?",
+ f:["Which big club should copy Brighton?","Who will be the next one they sell for £80m or more?","Would you take Hürzeler at your club tomorrow?"],
+ r:[["Summer 2026","Baleba to Man United for £65m, Van Hecke to Spurs for £52m, Welbeck to Chelsea for £5m.","https://en.wikipedia.org/wiki/2026%E2%80%9327_Brighton_%26_Hove_Albion_F.C._season","Brighton season page"],
+ ["28 Dec 2026, Hürzeler","<q>I'm always happy if players leave and get the rewards they deserve.</q>","https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-spurs-press-conference","Brighton"]]},
+{id:"t9",tip:"Read the predictions back. Whoever was furthest out does the outro.",n:"Full time",q:"What did we learn tonight: about Spurs, and about Brighton?",
+ f:["Man of the match, and the worst player on the pitch.","Are Brighton in the title race now, yes or no?","Vušković or Van Hecke: who won it tonight?","One message to De Zerbi."]}
+];
+const G=[
+{id:"g1",n:"Whose is it: Spurs or Brighton?",how:"Read it out. They say Spurs or Brighton, no thinking time. Answer underneath.",
+ l:[["Top scorers in the Premier League this season","Brighton (36 goals)"],["Finished 17th two seasons in a row","Spurs"],["Beat Arsenal 3-0 this season","Brighton (19 September)"],["Won 2-0 at Chelsea this season","Spurs (24 October)"],["First British club to win a European trophy","Spurs (Cup Winners' Cup, 1963)"],["Lost an FA Cup final replay 4-0","Brighton (to Man United, 1983)"],["Won 1-0 at Man City this season","Brighton (31 October)"],["Eight FA Cups","Spurs"],["Bottom of the league after five games this season","Spurs"],["Never finished higher than sixth","Brighton (6th in 2022/23)"],["Sold a midfielder to Man United for £65m last summer","Brighton (Baleba)"],["Lost a Champions League final","Spurs (2019, to Liverpool)"]]},
+{id:"g2",n:"Guess the score",how:"Read the clue. They guess the score. Right score is the win; right winner is half.",
+ l:[["Spurs' ground, April 2026. Rutter equalises in the 95th minute.","Spurs 2-2 Brighton"],["Brighton, September 2025. Van Hecke scores an own goal.","Brighton 2-2 Spurs"],["Spurs' ground, May 2025. Last day of the season.","Spurs 1-4 Brighton"],["Brighton, October 2024. Spurs were 2-0 up at half-time.","Brighton 3-2 Spurs"],["Spurs' ground, February 2024. Brennan Johnson in the 96th minute.","Spurs 2-1 Brighton"],["Brighton, December 2023. Brighton were 4-0 up.","Brighton 4-2 Spurs"],["Spurs' ground, April 2023. De Zerbi gets sent off.","Spurs 2-1 Brighton"],["Brighton, October 2022. Kane scores. De Zerbi's first home game.","Brighton 0-1 Spurs"],["Spurs' ground, April 2022. Trossard in the 90th minute.","Spurs 0-1 Brighton"],["Brighton, October 2019. Connolly scores twice.","Brighton 3-0 Spurs"]]},
+{id:"g3",n:"Who said it: De Zerbi or Hürzeler?",how:"All said in the last week. They say De Zerbi or Hürzeler. Answer underneath.",
+ l:[["\"We have to be a very annoying team in every phase of the game.\"","Hürzeler, on how to beat Spurs"],["\"Sometimes the coach has to hug, to kiss the players.\"","De Zerbi, on Marmoush"],["\"Every morning he's in the gym.\"","Hürzeler, on Vušković"],["\"Why don't you ask me about Ben Davies?\"","De Zerbi, to reporters"],["\"I'm lucky. I think I'm lucky.\"","De Zerbi, on having Udogie and Robertson"],["\"It's not about blaming any player leaving us.\"","Hürzeler, asked about Van Hecke"],["\"I prefer to lose the game than to be dishonest.\"","De Zerbi, on penalties"],["\"We face an incredible manager.\"","Hürzeler, about De Zerbi"]]},
+{id:"g4",n:"One word",how:"Say a name. They answer with one word only. A second word, or a long pause, is a fail.",
+ l:["De Zerbi","Hürzeler","Marmoush","Maddison","Vušković","Van Hecke","Solanke","Richarlison","Daniel Levy","Kudus","Son","Harry Kane"]},
+{id:"g5",n:"Red flag or green flag",how:"Read it out. They say red flag or green flag, then one reason.",
+ l:["Your manager says a player is 'not enough' in public.","You spend £300m and you're 11th after Christmas.","You sell a teenager before he plays one game for you.","Your team hasn't had a league penalty for 583 days.","Your top scorer is a midfielder with five goals.","You sell your best defender and end up with the best defence.","Your striker plays really well, he just doesn't score.","Your manager got the job at 31.","Your old manager is in the other dugout.","Your team celebrates finishing 17th."]},
+{id:"g6",n:"Combined XI: Spurs or Brighton",how:"One pick per position. Count at the end: more Spurs or more Brighton?",
+ l:["Kinsky or Verbruggen","Porro or Kadıoğlu","Van Hecke or Vušković","Van de Ven or Struijk","Udogie or Boscagli","Tonali or Groß","Mateus Fernandes or Chema Andrés","Maddison or Ayari","Kudus or Diego Gómez","Marmoush or De Cuyper","Solanke or Kostoulas"],x:"Bonus: De Zerbi or Hürzeler."},
+{id:"g7",n:"Played for both? True or false",how:"Say the name. Did he play a competitive game for both Spurs and Brighton? Answer underneath.",
+ l:[["Yves Bissouma","True: Brighton, then Spurs in 2022"],["Bobby Zamora","True: Brighton, then Spurs in 2003"],["Luka Vušković","False: he never played a competitive game for Spurs"],["Jan Paul van Hecke","True: Brighton, then Spurs in 2026"],["Gus Poyet","False: played for Spurs, only managed Brighton"],["Danny Welbeck","False: never played for Spurs"],["Martin Chivers","True: a Spurs great who joined Brighton in 1979"],["Moisés Caicedo","False: Brighton to Chelsea"]]},
+{id:"g8",n:"Sell, keep or bench",how:"Say the three names. They sell one, keep one and bench one. No swaps.",
+ l:["Marmoush, Solanke, Kudus","Gallagher, Bergvall, Bentancur","Vušković, Van Hecke, Van de Ven","Verbruggen, Kinsky, Raya","Tonali, Rice, Caicedo","Maddison, Ødegaard, Palmer"]}
+];
+const by=Object.fromEntries([...T,...G].map(o=>[o.id,o]));
+let st={};try{st=JSON.parse(localStorage.getItem("badge-spurs")||"{}")}catch(e){}
+st.done=st.done||{};st.x=st.x||{};
+const save=()=>{try{localStorage.setItem("badge-spurs",JSON.stringify(st))}catch(e){}};
+const main=document.getElementById("main");
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sent=h=>'<span class="ln">'+h.split(/(<q>.*?<\/q>)/).map((t,i)=>i%2?t:t.replace(/([.!?]) (?=[A-Z<])/g,'$1</span><span class="ln">')).join("")+'</span>';
+const ln=x=>'<span class="ln">'+e(x).replace(/([.!?]"?) (?=[A-Z'"])/g,'$1</span><span class="ln">')+'</span>';
+let from=null,tm=null;
+const tab=t=>["topics","games","facts"].forEach(k=>document.getElementById("tb-"+k).classList.toggle("on",k===t));
+function topics(){tab("topics");
+ main.innerHTML='<h2 class="sec">Topics</h2><div class="tiles">'+
+ T.map((o,i)=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+(i+1)+'. '+e(o.n)+'</b><span>'+ln(o.q)+'</span></a>').join("")+'</div>'}
+function games(){tab("games");
+ main.innerHTML='<h2 class="sec">Games</h2><div class="tiles">'+G.map(o=>'<a href="#'+o.id+'" class="'+(st.done[o.id]?"done":"")+'"><b>'+e(o.n)+'</b><span>'+ln(o.how)+'</span></a>').join("")+'</div>'}
+function facts(){tab("facts");
+ const F=[["Kick-off", "Tue 29 Dec, 7.30pm, Tottenham Hotspur Stadium (Sky Sports)"], ["Top of the table", "Arsenal 1st, four points ahead of City · City 34 · Brighton 33"], ["Spurs", "11th, 23 points. Scored 18, conceded 17"], ["Brighton", "3rd, 33 points. Scored 36 (most in the league), conceded 11 (fewest)"], ["Spurs manager", "Roberto De Zerbi, since 31 March 2026. He managed Brighton from 2022 to 2024"], ["Brighton manager", "Fabian Hürzeler, 33, since summer 2024"], ["Last results", "Spurs 1-0 Bournemouth · Fulham 0-4 Brighton (both 26 Dec)"], ["Last meeting", "Spurs 2-2 Brighton, 18 April 2026 (Rutter 90+5')"], ["Recent record", "Spurs haven't beaten Brighton since February 2024: two defeats, then two draws"], ["Spurs team news", "Out: Simons, Odobert, Savinho, Mudryk, Tosin, Dúbravka. Doubt: Udogie. Maddison may be rested. Marmoush is back in the squad"], ["Brighton team news", "Out: Dunk, Ferguson, Mitoma, Yalcouyé, Yohanna. Doubt: Tzimas"], ["Top scorers", "Spurs: Maddison 5 · Brighton: Kostoulas 9 in all competitions, Groß 6 in the league"], ["Referee", "Jarred Gillett. VAR: Peter Bankes (one outlet says John Brooks)"], ["One booking from a ban", "Van de Ven and Mateus Fernandes are both on four yellow cards"], ["Next games", "Brighton v Man United, Sat 2 Jan · Man City v Spurs, Sun 3 Jan"]];
+ main.innerHTML='<h2 class="sec">Quick facts</h2><div class="box"><table class="facts">'+F.map(r=>'<tr><td>'+e(r[0])+'</td><td>'+e(r[1])+'</td></tr>').join("")+'</table></div><p class="note">Checked 29 Dec 2026. Line-ups come out in the evening: check Maddison, Marmoush and Udogie before you go live. Team news: <a href="https://thehardtackle.com/round-up/2026/12/29/tottenham-vs-brighton-preview-prediction-probable-lineups-tactics-team-news-key-stats/">The Hard Tackle preview</a>.</p>'}
+function topic(o){tab("topics");const i=T.indexOf(o),nx=T[i+1];
+ main.innerHTML='<div class="kicker">Topic '+(i+1)+' of '+T.length+'</div><div class="big">'+e(o.q)+'</div>'+
+ '<div class="grid"><div class="box"><h3>Follow-ups</h3><ul>'+o.f.map(x=>'<li>'+e(x)+'</li>').join("")+'</ul></div>'+(o.tip?'<div class="box tip"><h3>Tip</h3><p>'+ln(o.tip)+'</p></div>':'')+'</div>'+
+ '<div class="next">'+(o.g?'<a class="btn red" href="#'+o.g+'" data-from="'+o.id+'">Game: '+e(by[o.g].n)+'</a>':'')+(nx?'<a class="btn" data-rep href="#'+nx.id+'">Next: '+e(nx.n)+'</a>':'')+
+ '<button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'+
+ (o.g?'<p class="note">Into the game: <span class="say">"'+e(o.gs)+'"</span></p>':'')+
+ (o.r||o.five?'<div class="refs" id="context"><h3>Context</h3>'+(o.five?'<div class="ctx"><div class="when">The five decisions</div><ol>'+o.five.map(x=>'<li>'+e(x)+'</li>').join("")+'</ol></div>':'')+(o.r||[]).map(r=>'<div class="ctx"><div class="when">'+e(r[0])+'</div>'+sent(r[1])+'<a class="src" href="'+r[2]+'">Source: '+e(r[3])+'</a></div>').join("")+'</div>':'')}
+function game(o){tab("games");const back=from&&by[from]?from:null;
+ const li=o.l.map((x,k)=>{const t=Array.isArray(x)?e(x[0])+'<small>'+e(x[1])+'</small>':e(x);return '<li data-k="'+o.id+k+'" class="'+(st.x[o.id+k]?"x":"")+'"><i>'+(k+1)+'</i><span>'+t+'</span></li>'}).join("");
+ main.innerHTML='<div class="kicker">Game</div><div class="big">'+e(o.n)+'</div><div class="box" style="margin-bottom:12px"><p>'+ln(o.how)+'</p></div>'+
+ (o.timer?'<div class="timer"><b id="tv">10</b><button class="btn red" id="tgo">Start 10s</button></div>':'')+
+ '<ol class="pairs">'+li+'</ol><p class="note"><span class="ln">Tap an item once it\'s played.</span><span class="ln">Swipe left or right for the next or previous game.</span></p>'+(o.x?'<div class="box"><p>'+ln(o.x)+'</p></div>':'')+
+ '<div class="next">'+(back?'<a class="btn red" data-rep href="#'+back+'">Back to: '+e(by[back].n)+'</a>':'')+'<a class="btn" href="#topics">All topics</a><button class="btn '+(st.done[o.id]?"done":"")+'" data-done="'+o.id+'">'+(st.done[o.id]?"Done ✓":"Mark done")+'</button></div>'}
+function route(){clearInterval(tm);const h=location.hash.slice(1),o=by[h];
+ if(o&&o.id[0]==="t")topic(o);else if(o)game(o);else if(h==="games")games();else if(h==="facts")facts();else topics();window.scrollTo(0,0)}
+main.addEventListener("click",ev=>{
+ const a=ev.target.closest("[data-from]");if(a)from=a.dataset.from;
+ const rp=ev.target.closest("a[data-rep]");if(rp){ev.preventDefault();location.replace(rp.getAttribute("href"));return}
+ const d=ev.target.closest("[data-done]");if(d){st.done[d.dataset.done]=!st.done[d.dataset.done];save();route();return}
+ const li=ev.target.closest("li[data-k]");if(li){st.x[li.dataset.k]=!st.x[li.dataset.k];li.classList.toggle("x");save()}
+ if(ev.target.id==="tgo"){clearInterval(tm);let t=10;const tv=document.getElementById("tv");tv.textContent=t;tm=setInterval(()=>{t--;tv.textContent=t>0?t:"TIME";if(t<=0)clearInterval(tm)},1000)}
+});
+let sx=null,sy=null;
+main.addEventListener("touchstart",ev=>{const t=ev.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+main.addEventListener("touchend",ev=>{if(sx===null)return;const t=ev.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;const o=by[location.hash.slice(1)];if(!o)return;
+ const L=o.id[0]==="t"?T:G,i=L.indexOf(o),j=i+(dx<0?1:-1);if(j>=0&&j<L.length)location.replace("#"+L[j].id)},{passive:true});
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>

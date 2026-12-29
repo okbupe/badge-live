@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Badge Sports | Spurs street games</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.gold a{border-top-color:#d4a017}
+.gnum{display:block;font-family:LG,Impact,sans-serif;font-size:17px;color:#d4a017;text-transform:uppercase;letter-spacing:.5px}
+.gnum::before{content:"★ "}
+.kicker{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.playing{height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.playing main{flex:1;min-height:0;width:100%;padding:10px 14px 8px}body.playing footer{display:none}
+.play{height:100%;display:flex;flex-direction:column;touch-action:pan-y;overflow:hidden}
+.stage{min-height:0;overflow:hidden}
+.pk{background:none;border:0;padding:4px 8px;border-radius:12px;width:100%}
+.pk .hero{display:block}
+.pk.on{background:var(--red)}
+.pk.off{opacity:.3}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ph .kicker{flex:1}
+.sets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.sets button{flex:none;background:#1d1d22;border:2px solid #333;border-radius:8px;padding:8px 12px;font-family:LG,Impact,sans-serif;font-size:19px;text-transform:uppercase}
+.sets button.on{background:var(--red);border-color:#fff}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:6px 0}
+.hero{font-family:LG,Impact,sans-serif;font-size:clamp(44px,13vw,96px);line-height:1;text-transform:uppercase}
+.or{font-family:LG,Impact,sans-serif;color:var(--red2);font-size:30px}
+.sub{color:var(--mute);font-size:16px}
+.ans{font-family:LG,Impact,sans-serif;font-size:34px;color:#ffd9d9;text-transform:uppercase}
+.choices{display:grid;gap:10px;width:100%}
+.choices.two{grid-template-columns:1fr 1fr}
+.choices button{min-height:64px;border:0;border-radius:12px;background:#2a2a30;font-family:LG,Impact,sans-serif;font-size:26px;text-transform:uppercase;padding:6px}
+.choices button.a{background:#6cabdd;color:#000}.choices button.b{background:#034694}
+.choices button.red{background:var(--red)}
+.choices button.ok{background:#1f7a3a}
+.choices button:disabled{opacity:.28}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+.nums button{min-height:58px;border:0;border-radius:10px;background:#2a2a30;font-family:LG,Impact,sans-serif;font-size:30px}
+.nums button.used{background:#111;border:1px solid #333;font-size:12px;font-family:system-ui;color:#888;line-height:1.1}
+.trio{width:100%;display:grid;gap:8px}
+.trio .row{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;background:#16161a;border-radius:10px;padding:8px}
+.trio .row b{font-family:LG,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;text-align:left}
+.trio .row button{min-height:48px;min-width:64px;border:0;border-radius:8px;background:#2a2a30;font-size:14px;font-weight:700}
+.trio .row button.on{background:var(--red)}
+.trio .row button:disabled{opacity:.25}
+.score{font-family:LG,Impact,sans-serif;font-size:24px}
+.foot{display:flex;gap:8px;justify-content:space-between;padding-top:8px}
+.list{list-style:none;padding:0;margin:0;width:100%;text-align:left}
+.list li{padding:8px 10px;border-bottom:1px solid var(--line);font-size:18px}
+.list li i{font-style:normal;color:var(--red2);font-family:LG,Impact,sans-serif;font-size:22px;margin-right:8px}
+.clock60{font-family:LG,Impact,sans-serif;font-size:64px;color:var(--red2)}
+.deckimg{max-width:100%;max-height:calc(100dvh - 330px);border-radius:10px}
+.deckimg.short{max-height:calc(100dvh - 400px)}
+
+.how{color:var(--mute);font-size:14px;line-height:1.3;margin-bottom:4px}
+.note2{color:#ffd9d9;font-size:16px;max-width:520px}
+.trio{display:grid;gap:8px;width:100%}
+.ph a.btn{flex:none;text-decoration:none;display:inline-flex;align-items:center}
+.stage{overflow-y:auto;justify-content:safe center;align-content:safe center}</style>
+</head><body>
+<header>
+ <div class="top">
+  <img src="../../assets/crest.png" alt="The Badge Sports">
+  <h1>Spurs v Brighton<small>Street games · Tottenham · Tue 29 Dec</small></h1>
+ </div>
+ <nav class="tabs"><a href="#games" id="tb-games">Games</a><a href="#trivia" id="tb-trivia">Trivia</a></nav>
+</header>
+<main id="main"></main>
+<footer>The Badge Sports · street games · facts checked 29 Dec 2026</footer>
+<script>window.GAMES=[{"id": "g1", "n": "Would you rather: Spurs v Europe", "k": "Would you rather", "type": "pick", "how": "One pick, no 'both'. Make them say why on the close ones.", "sets": {"Card": [["", "Son", "Lamine Yamal"], ["", "Kane", "Ronaldo Nazário"], ["", "Bale", "Robben"], ["", "Modrić", "Pirlo"], ["", "Hoddle", "Zidane"], ["", "Maddison", "Pedri"], ["", "Tonali", "Vitinha"], ["", "Van de Ven", "Maldini"], ["", "Ledley King", "Sergio Ramos"], ["", "Porro", "Hakimi"], ["", "Lloris", "Buffon"], ["", "Solanke", "Lewandowski"], ["", "Kudus", "Dembélé"], ["", "Ginola", "Figo"], ["", "Jimmy Greaves", "Gerd Müller"]]}}, {"id": "g2", "n": "Stay silent: better than Kane?", "k": "Stay silent", "type": "silent", "how": "Say: stay silent until you hear a striker better than Harry Kane, then shout 'Kane!'. Read the names one by one. Leave 2 to 3 seconds of silence after each, 3 on the big ones.", "tap": "Tap the name if they speak. Swipe for the next one.", "none": "Nobody. Kane is the best, apparently.", "sets": {"Strikers": ["Dimitar Berbatov", "Jermain Defoe", "Didier Drogba", "Wayne Rooney", "Alan Shearer", "Karim Benzema", "Luis Suárez", "Robert Lewandowski", "Erling Haaland", "Kylian Mbappé", "Thierry Henry", "Ronaldo Nazário", "Cristiano Ronaldo", "Lionel Messi"], "Round two: better than Son": ["Kudus", "Sterling", "Saka", "Mané", "Ribéry", "Hazard", "Robben", "Salah", "Bale", "Neymar"]}}, {"id": "g3", "n": "Pick one from four", "k": "Pick one from four", "type": "save", "sit": 1, "tag": "Picked", "endT": "Their five-a-side", "how": "Read the row. The fan picks one. By the end they've built a five-a-side: is it more Spurs or more Europe?", "sets": {"Card": [["Goal", "Lloris", "Kinsky", "Buffon", "Casillas"], ["Defence", "Ledley King", "Van de Ven", "Maldini", "Sergio Ramos"], ["Midfield", "Modrić", "Tonali", "Xavi", "Kroos"], ["Attack", "Bale", "Maddison", "Zidane", "Ronaldinho"], ["Up front", "Kane", "Son", "Messi", "Cristiano Ronaldo"]]}}, {"id": "g4", "n": "Would you take it?", "k": "Would you take it?", "type": "opts", "opts": ["Yes", "No"], "endT": "Their calls", "how": "Read the deal. Yes or no, then one reason.", "sets": {"Card": ["Spurs win the league, but Arsenal win the Champions League.", "Kane comes back, but Spurs finish 17th again.", "Swap Van Hecke back for Vušković tonight.", "Spurs win the FA Cup, but finish 15th.", "Van de Ven to Real Madrid for £120m.", "Swap De Zerbi for Hürzeler tomorrow.", "Lose to Brighton tonight, but beat Arsenal in May.", "Son comes back for one last season."]}}, {"id": "g5", "n": "Blind ranking: Spurs v Europe", "k": "Blind ranking", "type": "rank", "how": "Read one name at a time. The fan puts it in a slot from 1 to 10 before hearing the next. No moving them later.", "sets": {"Mixed": ["Harry Kane", "Lionel Messi", "Gareth Bale", "Lamine Yamal", "Son Heung-min", "Zinedine Zidane", "Glenn Hoddle", "Ronaldinho", "Luka Modrić", "Ronaldo Nazário"]}}, {"id": "g6", "n": "Name 3 in 10 seconds", "k": "Name 3 in 10", "type": "sixty", "secs": 10, "how": "Say 'name three', start the timer, tap Got one for each. A fail is the clip.", "sets": {"Spurs and Real Madrid players": [0], "Spurs managers since Poch": [0], "Spurs signings last summer": [0], "Sold by Brighton": [0], "Spurs captains": [0]}, "answers": {"Spurs and Real Madrid players": ["Bale", "Modrić", "Van der Vaart", "Reguilón", "Adebayor", "Woodgate"], "Spurs managers since Poch": ["Mourinho", "Nuno", "Conte", "Postecoglou", "Frank", "Tudor", "De Zerbi", "Mason"], "Spurs signings last summer": ["Tonali", "Fernandes", "Van Hecke", "Senesi", "Robertson", "Savinho", "Tosin", "Marmoush"], "Sold by Brighton": ["Caicedo", "Mac Allister", "Cucurella", "Ben White", "Trossard", "João Pedro", "Baleba", "Welbeck"], "Spurs captains": ["Son", "Lloris", "Romero", "Van de Ven", "Ledley King", "Mabbutt", "Perryman", "Blanchflower"]}}, {"id": "trivia", "tab": "trivia", "n": "Trivia", "k": "Trivia", "type": "qa", "how": "Pick Spurs or Brighton at the top. Read the question. Give them 5 seconds. The answer shows on your phone only: tap Right or Wrong.", "verdict": function(s,n){return s>=n-1?"Real fan":s>=n/2?"Half real":"Plastic"}, "sets": {"Spurs fans": [["Who is Spurs' all-time top scorer?", "Harry Kane, 280 goals"], ["Who scored for Spurs in the 2025 Europa League final?", "Brennan Johnson, 1-0 v Man United"], ["Who beat Spurs in the 2019 Champions League final?", "Liverpool, 2-0"], ["Who scored the hat-trick at Ajax in the 2019 semi-final?", "Lucas Moura"], ["What year did Spurs win the Double?", "1961"], ["Which European trophy did Spurs win in 1963?", "The Cup Winners' Cup, 5-1 v Atlético Madrid"], ["Who did Spurs beat in the 2008 League Cup final?", "Chelsea, 2-1 after extra time"], ["What year did the new stadium open?", "2019"], ["How many FA Cups have Spurs won?", "Eight"], ["Who has played the most games for Spurs?", "Steve Perryman, 866"], ["Which club did Spurs sell Bale to?", "Real Madrid"], ["Which club did Kane join in 2023?", "Bayern Munich"], ["Which club did Son join when he left Spurs?", "Los Angeles FC"], ["Which club did Spurs sign Tonali from?", "Newcastle"], ["Spurs' record Premier League win is 9-1. Against who?", "Wigan, 2009"], ["Which team did Spurs last score a league penalty against?", "Brighton, 25 May 2025 (Solanke)"]], "Brighton fans": [["What is Brighton's nickname?", "The Seagulls"], ["Which club beat Brighton in the 1983 FA Cup final replay?", "Man United, 4-0 (the first game was 2-2)"], ["What is Brighton's highest ever league finish?", "6th, in 2022/23"], ["Who was the manager at the end of that season?", "De Zerbi (he replaced Graham Potter)"], ["Which club did Brighton sell Caicedo to?", "Chelsea"], ["Who is Brighton's record signing?", "Luka Vušković, £46m from Spurs"], ["Which manager did Hürzeler replace?", "De Zerbi, in 2024"], ["Who is Brighton's top Premier League scorer?", "Danny Welbeck, 46 goals"]]}}];window.TIPS=["One game per fan. Each game is its own clip, so finish it before you stop someone new.", "Ask first: 'Who do you support?' Most will be Spurs. For a Brighton fan, open Trivia and tap Brighton fans.", "No thinking time on the quick ones: read the next card as soon as they answer.", "Make them explain the spicy picks: 'why?' is where the clip is.", "Trivia: the answer shows on your phone only. Keep the screen away from them.", "Tap their answers as you go; the last screen shows the full set for the camera.", "Never say a fan's name or where they are from on camera."];</script>
+<script src="../../assets/studio.js?v=9"></script>
+</body></html>
